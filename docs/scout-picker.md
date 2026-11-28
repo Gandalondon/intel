@@ -31,14 +31,15 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 - Release: shrinking (R8) on from build 14, so the AAB is 2.1 MB and Claude can upload it. Production release 1.0 (17), notes: First release. This week's Manhunt scout, decoded, one objective at a time. Missed one? Earlier scouts from the season are there to catch up on. Only warning: no native debug symbols (harmless). Listing screenshots are the build 17 renders (version 1.0 (17)).
 - Late changes 28 Nov (builds 15 to 17): scouts list Medium 24 in 48 px rows, tick and arrow 24 px like the back arrow, version line Regular 16 (smallest text, as Relay), no widows in task and countdown text (last two words joined by a non-breaking space).
 - Colour rule for the style guide: Orange = your next move (main button, back arrow, notes icon, arrow on a scout to do); White = everything else (text, ticks, secondary ghost buttons). In code the White token is still called Ink.
-- Not yet done: image alt text inside Play (the text is in android-release/play-listing/intel-play-alt-text.txt).
+- 28 Nov 09:4x: 1.0 (17) sent for review by Tony (Changes in review). Managed publishing is off, so it goes live once Google approves.
+- Image alt text: Play Console's asset panel had no alt text field (checked 28 Nov); the text stays in android-release/play-listing/intel-play-alt-text.txt.
 
 ## Next session
 
-1. If review comes back: check the Play Console inbox and fix.
+1. Check Play review: if approved, check the public listing; if rejected, read the Play Console inbox and fix.
 2. Optional: Play service account so GitHub uploads each build to internal testing (works for all his apps). Would also remove the manual AAB upload.
-3. Relay repo: android-release/play-listing/arcrelay-play-listing-text.txt still has the old title; the live one is Relay: Arc Raiders Voice Guide.
+3. Done 28 Nov: Relay's listing text title fixed.
 4. Done 28 Nov: style guide updated (type scale, buttons, top bar, scouts screen, colour rule, no widows).
-5. Shared app patterns page in the ganda repo: built from the real code of Hlid, Forn, Sniff, Relay and Intel; documents each as it is, never redesigns. Known differences so far: foot buttons (Hlid 56 pill, Forn 64 pill, Relay filled cards with arrows, Intel 56 square), icon colour (ink in Hlid and Forn, orange in Intel and Relay), version line placement.
+5. Done 28 Nov: ganda repo docs/app-patterns.html (some cells say Not checked yet: fill from code). Was: built from the real code of Hlid, Forn, Sniff, Relay and Intel; documents each as it is, never redesigns. Known differences so far: foot buttons (Hlid 56 pill, Forn 64 pill, Relay filled cards with arrows, Intel 56 square), icon colour (ink in Hlid and Forn, orange in Intel and Relay), version line placement.
 6. Phone check of build 17 before Send for review: objective and Continue, solid notes icon, scouts list (Medium 24, 24 px icons), version line smallest, feedback and privacy links, countdown with no widow.
 7. Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6): update its title line to Intel: Division 2 Scout Guide and tick off its Before submitting list.
