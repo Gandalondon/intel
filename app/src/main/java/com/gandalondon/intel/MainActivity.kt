@@ -338,7 +338,7 @@ private fun MainButton(text: String, style: TextStyle, interaction: MutableInter
 @Composable
 private fun GhostButton(text: String, style: TextStyle, interaction: MutableInteractionSource, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().height(64.dp).border(1.dp, Ink)
+        Modifier.fillMaxWidth().height(56.dp).border(1.dp, Ink) // 56: quieter than Continue (64), as Hlid's foot buttons
             .clickable(interactionSource = interaction, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center
     ) { Text(text, style = style.copy(color = Ink), textAlign = TextAlign.Center) }
