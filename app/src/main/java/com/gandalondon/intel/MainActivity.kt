@@ -374,13 +374,13 @@ private fun androidx.compose.foundation.layout.ColumnScope.ScoutsScreen(
                     .clickable(interactionSource = interaction, indication = null) { onOpen(sc) },
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Scout ${sc.number}", style = smallStyle.copy(color = Ink, fontWeight = FontWeight.Normal), modifier = Modifier.weight(1f))
+                Text("Scout ${sc.number}", style = smallStyle.copy(color = Ink), modifier = Modifier.weight(1f))
                 Image(rememberVectorPainter(if (done) TickIcon else ArrowIcon), contentDescription = null, modifier = Modifier.size(24.dp))
             }
         }
     }
     Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        if (version.isNotEmpty()) Text(version, style = smallStyle.copy(color = Ink, fontWeight = FontWeight.Normal, fontSize = 20.sp, lineHeight = 28.sp))
+        if (version.isNotEmpty()) Text(version, style = smallStyle.copy(color = Ink, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp))
         GhostButton("Give feedback", smallStyle, interaction, onFeedback)
         GhostButton("Privacy policy", smallStyle, interaction, onPrivacy)
     }
