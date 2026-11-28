@@ -116,6 +116,12 @@ private fun parse(json: String): Week? = try {
     )
 } catch (e: Exception) { null }
 
+/** No widows (Tony's rule): the last two words share a line, joined by a non-breaking space. */
+private fun noWidow(t: String): String {
+    val i = t.trimEnd().lastIndexOf(' ')
+    return if (i <= 0) t else t.substring(0, i) + '\u00A0' + t.substring(i + 1)
+}
+
 private fun countdown(next: LocalDate?): String {
     val today = LocalDate.now()
     val date = next ?: today.with(TemporalAdjusters.next(DayOfWeek.TUESDAY))
@@ -294,7 +300,7 @@ private fun App(ctx: Context) {
                     val steps = sc.steps
                     val i = pastStep.coerceIn(0, steps.lastIndex.coerceAtLeast(0))
                     Column(Modifier.weight(1f).padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
-                        Text(steps.getOrElse(i) { "" }, style = taskStyle)
+                        Text(noWidow(steps.getOrElse(i) { "" }), style = taskStyle)
                     }
                     if (!undecoded(steps.getOrElse(i) { "" })) MainButton(if (i >= steps.lastIndex) "Mission accomplished" else "Continue", smallStyle, noRipple) {
                         if (i >= steps.lastIndex) {
@@ -313,9 +319,9 @@ private fun App(ctx: Context) {
                     .semantics { liveRegion = LiveRegionMode.Polite }) {
                     when {
                         w == null && !failed -> {}
-                        w == null -> Text("No intel yet. Connect to the internet and open Intel again.", style = taskStyle)
-                        step < total -> Text(cur!!.steps[step], style = taskStyle)
-                        else -> Text(w.ended ?: countdown(w.next), style = taskStyle)
+                        w == null -> Text(noWidow("No intel yet. Connect to the internet and open Intel again."), style = taskStyle)
+                        step < total -> Text(noWidow(cur!!.steps[step]), style = taskStyle)
+                        else -> Text(noWidow(w.ended ?: countdown(w.next)), style = taskStyle)
                     }
                 }
                 if (w != null && step < total && !undecoded(cur!!.steps[step])) {
