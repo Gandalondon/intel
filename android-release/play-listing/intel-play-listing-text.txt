@@ -1,0 +1,23 @@
+App name (30): Intel: Division 2 Scout Guide
+
+Short description (80): Unofficial guide to The Division 2's weekly Manhunt scouts, in plain words.
+
+Full description:
+Every week The Division 2 hides its Manhunt scout objectives behind cryptic clues. Intel tells you what they actually mean.
+
+Open it and you get this week's objective, decoded: what to do, which faction, which activity, and where. Tap Continue when it's done and the next one appears, in the same order the game unlocks them. When a season reaches its last scout, Intel points you to the final boss.
+
+• One objective at a time, in plain words
+• Faction and activity named every time, with a tip when it saves time
+• Missed a scout? The season's earlier scouts are there to catch up on
+• A notification when the new week's objectives are in
+• Counts down to the next drop, and works offline with the last week it downloaded
+• No account, no ads, nothing collected
+
+Intel is built from the community's decoding each week, checked against more than one guide before anything goes in.
+
+Intel is an unofficial fan-made app. It is not affiliated with, endorsed by or sponsored by Ubisoft. The Division and Tom Clancy's are trademarks of Ubisoft Entertainment.
+
+Category: Books and reference
+Contact: tony@gandalondon.com, https://gandalondon.com
+Privacy policy: https://gandalondon.com/intel/privacy

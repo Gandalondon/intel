@@ -1,0 +1,5 @@
+intel-play-screenshot-1-objective.png: "This week's scout in plain words." above Intel on a phone: Objective 1, "Kill 10 Hyenas in Downtown West, DC.", then Continue.
+intel-play-screenshot-2-one-at-a-time.png: "One objective at a time." above Intel on a phone: Objective 3, "Kill 10 True Sons in Southwest, DC.", with a Mission accomplished button.
+intel-play-screenshot-3-scouts.png: "Missed a scout? Catch up." above Intel's scouts list on a phone: Scouts 1 to 4, ticks on finished ones, arrows on the rest.
+intel-play-screenshot-4-countdown.png: "Know when new intel drops." above Intel on a phone: "Next intel arriving in 4 days."
+intel-play-feature-graphic.png: "Every scout, decoded." in large cream type beside a phone, turned at an angle, showing an objective in Intel.
