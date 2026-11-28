@@ -334,24 +334,25 @@ private fun IconButton(icon: ImageVector, label: String, size: Int, modifier: Mo
     ) { Image(rememberVectorPainter(icon), contentDescription = null, modifier = Modifier.size(size.dp)) }
 }
 
+// Buttons (28 Nov): all 56 tall, labels Saira Medium 20.
 @Composable
 private fun MainButton(text: String, style: TextStyle, interaction: MutableInteractionSource, onClick: () -> Unit) {
     Spacer(Modifier.height(16.dp))
     Box(
-        Modifier.fillMaxWidth().height(64.dp).background(Orange)
+        Modifier.fillMaxWidth().height(56.dp).background(Orange)
             // No pressed effect: the screen changing is the feedback (style guide)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center
-    ) { Text(text, style = style.copy(color = OnOrange), textAlign = TextAlign.Center) }
+    ) { Text(text, style = style.copy(color = OnOrange, fontSize = 20.sp, lineHeight = 28.sp), textAlign = TextAlign.Center) }
 }
 
 @Composable
 private fun GhostButton(text: String, style: TextStyle, interaction: MutableInteractionSource, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().height(56.dp).border(1.dp, Ink) // 56: quieter than Continue (64), as Hlid's foot buttons
+        Modifier.fillMaxWidth().height(56.dp).border(1.dp, Ink)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center
-    ) { Text(text, style = style.copy(color = Ink), textAlign = TextAlign.Center) }
+    ) { Text(text, style = style.copy(color = Ink, fontSize = 20.sp, lineHeight = 28.sp), textAlign = TextAlign.Center) }
 }
 
 /** Intel's info page: the season's scouts (arrow to do, tick when finished), then version, Give feedback, Privacy policy. */

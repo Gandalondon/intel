@@ -9,7 +9,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.gandalondon.intel"
+        applicationId = "ganda.intel" // 28 Nov: Play id, permanent once uploaded (namespace stays com.gandalondon.intel)
         minSdk = 29
         targetSdk = 35
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
