@@ -1,6 +1,6 @@
 # Intel: notes for Claude
 
-Read `docs/style-guide.html` before changing anything visual. Tony's rules: one task text size (Regular 48, labels Medium 24), buttons 56 tall with Medium 20 labels, charcoal #1C1C1C ground, sentence case, no eyebrows except "Objective N", no grey text, square corners, 8 px grid, UK English, no em dashes.
+Read `docs/style-guide.html` before changing anything visual. Tony's rules: one task text size (Regular 48, labels Medium 24), buttons 56 tall with Medium 20 labels, scouts list Regular 24 in 48 px rows with 24 px icons, version line Regular 20, charcoal #1C1C1C ground, sentence case, no eyebrows except "Objective N", no grey text, square corners, 8 px grid, UK English, no em dashes.
 
 ## Writing the week (`weeks/current.json`)
 

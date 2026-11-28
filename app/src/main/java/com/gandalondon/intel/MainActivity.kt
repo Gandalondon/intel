@@ -369,13 +369,13 @@ private fun androidx.compose.foundation.layout.ColumnScope.ScoutsScreen(
         scouts.forEach { sc ->
             val done = isDone(sc)
             Row(
-                Modifier.fillMaxWidth().height(72.dp)
+                Modifier.fillMaxWidth().height(48.dp)
                     .semantics { contentDescription = "Scout ${sc.number}" + if (done) ", done" else "" }
                     .clickable(interactionSource = interaction, indication = null) { onOpen(sc) },
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Scout ${sc.number}", style = taskStyle, modifier = Modifier.weight(1f))
-                Image(rememberVectorPainter(if (done) TickIcon else ArrowIcon), contentDescription = null, modifier = Modifier.size(28.dp))
+                Text("Scout ${sc.number}", style = smallStyle.copy(color = Ink, fontWeight = FontWeight.Normal), modifier = Modifier.weight(1f))
+                Image(rememberVectorPainter(if (done) TickIcon else ArrowIcon), contentDescription = null, modifier = Modifier.size(24.dp))
             }
         }
     }
