@@ -126,14 +126,15 @@ private fun countdown(next: LocalDate?): String {
 }
 
 // Icons: 24 grid. Back arrow and check are Material Symbols; the notes page is the info icon shared
-// with Hlid and Forn (14 x 20 page, three lines, 1.5 stroke), square-cornered for Intel.
+// with Hlid and Forn (14 x 20 page, three lines), square-cornered and solid for Intel (28 Nov: solid orange page, lines cut out).
 private fun filled(d: String, c: Color) = ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
     .addPath(pathData = addPathNodes(d), fill = SolidColor(c)).build()
 private val BackIcon = filled("M7.825 13l5.6 5.6L12 20l-8-8 8-8 1.425 1.4-5.6 5.6H20v2z", Orange)
 private val ArrowIcon = filled("M16.175 13H4v-2h12.175l-5.6-5.6L12 4l8 8-8 8-1.425-1.4z", Orange)
 private val TickIcon = filled("M9.55 18l-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z", Ink)
 private val NotesIcon = ImageVector.Builder(defaultWidth = 28.dp, defaultHeight = 28.dp, viewportWidth = 24f, viewportHeight = 24f)
-    .addPath(pathData = addPathNodes("M5 2h14v20H5z M9 8h6 M9 11.5h6 M9 15h4"), stroke = SolidColor(Orange),
+    .addPath(pathData = addPathNodes("M4.25 1.25h15.5v21.5H4.25z"), fill = SolidColor(Orange))
+    .addPath(pathData = addPathNodes("M9 8h6 M9 11.5h6 M9 15h4"), stroke = SolidColor(Ground),
         strokeLineWidth = 1.5f, strokeLineCap = StrokeCap.Square).build()
 
 private sealed interface Screen {
@@ -371,7 +372,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.ScoutsScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("Scout ${sc.number}", style = taskStyle, modifier = Modifier.weight(1f))
-                Image(rememberVectorPainter(if (done) TickIcon else ArrowIcon), contentDescription = null, modifier = Modifier.size(32.dp))
+                Image(rememberVectorPainter(if (done) TickIcon else ArrowIcon), contentDescription = null, modifier = Modifier.size(28.dp))
             }
         }
     }
