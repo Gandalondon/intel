@@ -235,13 +235,27 @@ private fun App(ctx: Context) {
         Modifier.fillMaxSize().background(Ground).safeDrawingPadding()
             .padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 24.dp)
     ) {
-        // Top bar: 48 high. Back arrow top left on inner screens, notes icon top right on this week's scout.
+        // Top bar: 48 high, text top-aligned with the icons as in Relay. Back arrow top left on inner screens
+        // (a missed scout's label sits beside it), this week's label top left with the notes icon top right.
+        val pastScout = (screen as? Screen.Past)?.let { p -> w?.all?.firstOrNull { it.id == p.id } }
+        val barLabel: String? = when {
+            screen == Screen.Current && w != null && step < total ->
+                if (step < cur!!.tasks.size) "Objective ${step + 1}" else "Final boss"
+            pastScout != null -> {
+                val i = pastStep.coerceIn(0, pastScout.steps.lastIndex.coerceAtLeast(0))
+                if (i < pastScout.tasks.size) "Scout ${pastScout.number}, objective ${i + 1}" else "Scout ${pastScout.number}, final boss"
+            }
+            else -> null
+        }
         Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
             if (screen != Screen.Current) {
                 IconButton(BackIcon, if (screen is Screen.Past) "Back to scouts" else "Back", 24, Modifier.offset(x = (-12).dp)) {
                     screen = if (screen is Screen.Past) Screen.Scouts else Screen.Current
                 }
+                if (barLabel != null) Spacer(Modifier.size(4.dp))
             }
+            if (barLabel != null) Text(barLabel, style = smallStyle.copy(color = Orange),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             Spacer(Modifier.weight(1f))
             if (screen == Screen.Current && w != null) {
                 IconButton(NotesIcon, "Scouts and info", 28, Modifier.offset(x = 12.dp)) { screen = Screen.Scouts }
@@ -275,10 +289,7 @@ private fun App(ctx: Context) {
                 if (sc == null) { screen = Screen.Scouts } else {
                     val steps = sc.steps
                     val i = pastStep.coerceIn(0, steps.lastIndex.coerceAtLeast(0))
-                    Column(Modifier.weight(1f).padding(top = 24.dp).semantics { liveRegion = LiveRegionMode.Polite },
-                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        val label = if (i < sc.tasks.size) "Scout ${sc.number}, objective ${i + 1}" else "Scout ${sc.number}, final boss"
-                        Text(label, style = smallStyle.copy(color = Orange))
+                    Column(Modifier.weight(1f).padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
                         Text(steps.getOrElse(i) { "" }, style = taskStyle)
                     }
                     MainButton(if (i >= steps.lastIndex) "Mission accomplished" else "Continue", smallStyle, noRipple) {
@@ -291,16 +302,15 @@ private fun App(ctx: Context) {
             }
 
             Screen.Current -> {
-                Column(Modifier.weight(1f).padding(top = 24.dp).semantics { liveRegion = LiveRegionMode.Polite },
-                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // A task sits under its label; the countdown (no label) starts level with the notes icon, clear of it.
+                val solo = w == null || step >= total
+                Column(Modifier.weight(1f)
+                    .then(if (solo) Modifier.offset(y = (-48).dp).padding(end = 48.dp) else Modifier.padding(top = 8.dp))
+                    .semantics { liveRegion = LiveRegionMode.Polite }) {
                     when {
                         w == null && !failed -> {}
                         w == null -> Text("No intel yet. Connect to the internet and open Intel again.", style = taskStyle)
-                        step < total -> {
-                            val label = if (step < cur!!.tasks.size) "Objective ${step + 1}" else "Final boss"
-                            Text(label, style = smallStyle.copy(color = Orange))
-                            Text(cur.steps[step], style = taskStyle)
-                        }
+                        step < total -> Text(cur!!.steps[step], style = taskStyle)
                         else -> Text(w.ended ?: countdown(w.next), style = taskStyle)
                     }
                 }

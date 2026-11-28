@@ -3,6 +3,7 @@
 Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, board 10 the icons, A chosen)
 
 - Terminology: scouts, not weeks (matches the game). List reads Scout 1, Scout 2...; a missed scout's label reads Scout 2, objective 3.
+- Top bar (28 Nov, as Relay): the objective label sits in the bar, level with the icons (Objective 1 left, notes icon right; a missed scout reads Scout 2, objective 3 beside the back arrow). The countdown starts level with the icon, clear of it.
 - Top-right icon: the notes-page icon shared with Hlid and Forn (14 x 20 page, three lines, 1.5 stroke, 28 px), square corners for Intel, in orange. It opens the scouts screen, which is Intel's info page.
 - Scouts list (board 8): big 48 px Regular labels. Scouts still to do: orange forward arrow on the right. Finished scouts: tick, full strength (no fade: a faded row reads as disabled, and Intel only knows what was ticked off in Intel). No colour for this week.
 - Opening a finished scout starts it again from objective 1. The last button of a scout reads Mission accomplished.
