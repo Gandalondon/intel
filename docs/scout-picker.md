@@ -28,14 +28,17 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 - Target API 36 (Play requires it for new apps since 31 Aug 2026), AGP 8.9.1. First Play build: 1.0 (13).
 - Fixes from the pre-release check: notification no longer says "Three new objectives"; notes icon shows offline; Not decoded objectives have no Continue; live date is the Tuesday.
 - Play Console (Ganda London): app created as Intel: Division 2 Scout Guide, ganda.intel, free. App content all declared: no ads, no sign-in, no ad ID, not government, no financial or health features, 18 and over, no data collected, IARC all-no (All other app types), trader status inherited. Category Books and reference, contact tony@gandalondon.com, site gandalondon.com. Listing text from the Claude Doc (bullet added for catching up on missed scouts). Icon android-release/play-listing/intel-play-icon-512.png (rendered from the launcher icon), feature graphic, screenshots 1 to 4. 178 countries.
-- Release: the AAB (6.5 MB) is too big for the browser upload tool, so Tony drags Intel.aab in himself. Release name 1.0 (13).
+- Release: shrinking (R8) on from build 14, so the AAB is 2.1 MB and Claude can upload it. Production release 1.0 (17), notes: First release. This week's Manhunt scout, decoded, one objective at a time. Missed one? Earlier scouts from the season are there to catch up on. Only warning: no native debug symbols (harmless). Listing screenshots are the build 17 renders (version 1.0 (17)).
+- Late changes 28 Nov (builds 15 to 17): scouts list Medium 24 in 48 px rows, tick and arrow 24 px like the back arrow, version line Regular 16 (smallest text, as Relay), no widows in task and countdown text (last two words joined by a non-breaking space).
+- Colour rule for the style guide: Orange = your next move (main button, back arrow, notes icon, arrow on a scout to do); White = everything else (text, ticks, secondary ghost buttons). In code the White token is still called Ink.
+- Not yet done: image alt text inside Play (the text is in android-release/play-listing/intel-play-alt-text.txt).
 
 ## Next session
 
 1. If review comes back: check the Play Console inbox and fix.
 2. Optional: Play service account so GitHub uploads each build to internal testing (works for all his apps). Would also remove the manual AAB upload.
 3. Relay repo: android-release/play-listing/arcrelay-play-listing-text.txt still has the old title; the live one is Relay: Arc Raiders Voice Guide.
-4. Intel's style guide (tools/style-guide/template.html, then make.py): add the button spec (56 tall, Medium 20, ghost buttons 1 px Ink), the solid notes icon and the 28 px list icons.
+4. Intel's style guide (tools/style-guide/template.html, then make.py): add the type scale (48 Regular tasks, 24 Medium labels and scout rows, 20 Medium buttons, 16 Regular version line), buttons (56 tall, ghost 1 px White), the solid notes icon, 24 px list icons, the colour rule (Orange = next move, White = everything else; call it White, not Ink) and the no-widows rule.
 5. Shared app patterns page in the ganda repo: built from the real code of Hlid, Forn, Sniff, Relay and Intel; documents each as it is, never redesigns. Known differences so far: foot buttons (Hlid 56 pill, Forn 64 pill, Relay filled cards with arrows, Intel 56 square), icon colour (ink in Hlid and Forn, orange in Intel and Relay), version line placement.
-6. After the reinstall, check on the phone: 56 px buttons with 20 px labels, version line 20, solid notes icon, Objective label level with the icon, a missed scout's label beside the back arrow.
+6. Phone check of build 17 before Send for review: objective and Continue, solid notes icon, scouts list (Medium 24, 24 px icons), version line smallest, feedback and privacy links, countdown with no widow.
 7. Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6): update its title line to Intel: Division 2 Scout Guide and tick off its Before submitting list.
