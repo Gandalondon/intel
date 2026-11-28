@@ -11,3 +11,10 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 - Data: weeks/current.json has `past` (the season's earlier scouts). Progress per scout in prefs: step (this week), step_<id> and done_<id> (others).
 - No notification switch in the app: Android's own per-app control covers it (agreed 28 Nov).
 - Version aligned with the other apps: versionName 1.0 set by hand, build = run number, shown as Version 1.0 (N).
+
+## Play release (28 Nov 2026, state)
+
+- Every build now also makes Intel.aab (signed with the CI key, which becomes Intel's Play upload key), published on the GitHub release beside Intel.apk.
+- Play art: android-release/play-listing/ (feature graphic and four screenshots), made by source/render.py from source/screens.html and source/shot.html, after Relay's. Titles: This week's scout, decoded. / One objective at a time. / Missed a scout? Catch up. / Know when new intel drops. Feature graphic: Every scout, decoded. No art shows the app's name.
+- To confirm on 29 Nov: the app's name ("Intel" is Intel Corporation's trademark, Play may flag it) and the app id (ganda.intel proposed instead of com.gandalondon.intel; changing it means one reinstall on Tony's phone, and it's permanent once on Play).
+- First upload needs Play Console in a signed-in browser (Tony's Mac Chrome). Optional after that: a Play service account in GitHub so builds go to internal testing automatically.
