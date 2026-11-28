@@ -13,7 +13,7 @@ android {
         minSdk = 29
         targetSdk = 35
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-        versionName = "1.0.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
+        versionName = "1.0" // set by hand: 1.0 at launch, 1.0.1 for fixes, 1.1 for features; the build is the run number
     }
 
     // Signing key comes from CI secrets (never committed), as in Hugin. The same key on
