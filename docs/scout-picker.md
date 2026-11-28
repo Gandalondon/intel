@@ -22,14 +22,20 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 
 - Signing: builds 6 to 8 were each signed with a throwaway key (no SIGNING_KEYSTORE_B64 / SIGNING_PASSWORD secrets on the repo), so Obtainium updates can't install over each other. Fix when the Mac is on: make Intel's key once (it becomes the Play upload key), back it up privately, add the two secrets in the repo's GitHub settings, then one reinstall on the phone. Do it together with the app id change so there's only one reinstall.
 
-## Next session (from 28 Nov 2026, late)
+## Play submission (28 Nov 2026, morning)
 
-Tony's Mac must be on for 1 to 3.
-1. Signing key: make Intel's key once, back it up privately, add SIGNING_KEYSTORE_B64 and SIGNING_PASSWORD to this repo's GitHub secrets (through Tony's Chrome). Until then every build has a throwaway key and Obtainium can't update over it.
-2. Reinstall on Tony's phone: uninstall the old Intel (com.gandalondon.intel) and install ganda.intel from Obtainium once the key is in. Progress on the current scout is lost, which is fine.
-3. First Play upload: create Intel in Play Console (Ganda London account, free, Books and reference), upload Intel.aab from the latest GitHub release, listing from the Claude Doc https://claude.ai/artifact/7RV8Txpu2qkA4w5NyECNe6 (title Intel: Division 2 Scout Guide; update the doc's title line, and its "Before submitting" list), art from android-release/play-listing, privacy link https://gandalondon.com/intel/privacy. Tony presses Send for review.
-4. Optional: Play service account so GitHub uploads each build to internal testing (works for all his apps).
-5. Relay repo: android-release/play-listing/arcrelay-play-listing-text.txt still has the old title; the live one is Relay: Arc Raiders Voice Guide.
-6. Intel's style guide (tools/style-guide/template.html, then make.py): add the button spec (56 tall, Medium 20, ghost buttons 1 px Ink) and the notes icon.
-7. Shared app patterns page in the ganda repo: built from the real code of Hlid, Forn, Sniff, Relay and Intel; documents each as it is, never redesigns. Known differences so far: foot buttons (Hlid 56 pill, Forn 64 pill, Relay filled cards with arrows, Intel 56 square), icon colour (ink in Hlid and Forn, orange in Intel and Relay), version line placement.
-8. After the reinstall, check on the phone: 56 px buttons with 20 px labels, Objective label level with the notes icon, a missed scout's label beside the back arrow.
+- Signing: Intel's key made 28 Nov (alias intel, PKCS12, SHA-256 97:BD:F7:38:...:D4:A2). Secrets SIGNING_KEYSTORE_B64 and SIGNING_PASSWORD are on the repo; the keystore and password were sent to Tony to keep in his password manager. Build 13 onwards is signed with it.
+- Target API 36 (Play requires it for new apps since 31 Aug 2026), AGP 8.9.1. First Play build: 1.0 (13).
+- Fixes from the pre-release check: notification no longer says "Three new objectives"; notes icon shows offline; Not decoded objectives have no Continue; live date is the Tuesday.
+- Play Console (Ganda London): app created as Intel: Division 2 Scout Guide, ganda.intel, free. App content all declared: no ads, no sign-in, no ad ID, not government, no financial or health features, 18 and over, no data collected, IARC all-no (All other app types), trader status inherited. Category Books and reference, contact tony@gandalondon.com, site gandalondon.com. Listing text from the Claude Doc (bullet added for catching up on missed scouts). Icon android-release/play-listing/intel-play-icon-512.png (rendered from the launcher icon), feature graphic, screenshots 1 to 4. 178 countries.
+- Release: the AAB (6.5 MB) is too big for the browser upload tool, so Tony drags Intel.aab in himself. Release name 1.0 (13).
+
+## Next session
+
+1. If review comes back: check the Play Console inbox and fix.
+2. Optional: Play service account so GitHub uploads each build to internal testing (works for all his apps). Would also remove the manual AAB upload.
+3. Relay repo: android-release/play-listing/arcrelay-play-listing-text.txt still has the old title; the live one is Relay: Arc Raiders Voice Guide.
+4. Intel's style guide (tools/style-guide/template.html, then make.py): add the button spec (56 tall, Medium 20, ghost buttons 1 px Ink), the solid notes icon and the 28 px list icons.
+5. Shared app patterns page in the ganda repo: built from the real code of Hlid, Forn, Sniff, Relay and Intel; documents each as it is, never redesigns. Known differences so far: foot buttons (Hlid 56 pill, Forn 64 pill, Relay filled cards with arrows, Intel 56 square), icon colour (ink in Hlid and Forn, orange in Intel and Relay), version line placement.
+6. After the reinstall, check on the phone: 56 px buttons with 20 px labels, version line 20, solid notes icon, Objective label level with the icon, a missed scout's label beside the back arrow.
+7. Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6): update its title line to Intel: Division 2 Scout Guide and tick off its Before submitting list.
