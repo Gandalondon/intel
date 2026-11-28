@@ -376,7 +376,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.ScoutsScreen(
         }
     }
     Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        if (version.isNotEmpty()) Text(version, style = smallStyle.copy(color = Ink, fontWeight = FontWeight.Normal))
+        if (version.isNotEmpty()) Text(version, style = smallStyle.copy(color = Ink, fontWeight = FontWeight.Normal, fontSize = 20.sp, lineHeight = 28.sp))
         GhostButton("Give feedback", smallStyle, interaction, onFeedback)
         GhostButton("Privacy policy", smallStyle, interaction, onPrivacy)
     }
