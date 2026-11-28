@@ -43,10 +43,13 @@ jobs:
       - name: Build
         env:
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        run: gradle :app:assembleRelease :app:bundleRelease --no-daemon --stacktrace
 
-      - name: Name the APK
-        run: cp app/build/outputs/apk/release/app-release.apk Intel.apk
+      # Intel.apk for Obtainium; Intel.aab (same key, Intel's Play upload key) for Google Play
+      - name: Name the files
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk Intel.apk
+          cp app/build/outputs/bundle/release/app-release.aab Intel.aab
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
@@ -54,4 +57,6 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: Intel 1.0 (${{ github.run_number }})
           make_latest: true
-          files: Intel.apk
+          files: |
+            Intel.apk
+            Intel.aab
