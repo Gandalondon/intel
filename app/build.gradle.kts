@@ -32,7 +32,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Shrink (28 Nov): strips unused library code, about 6.5 MB down to 1 to 2 MB. No visual change.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = if (ks != null) signingConfigs.getByName("personal")
             else signingConfigs.getByName("debug")
         }
