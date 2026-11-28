@@ -1,18 +1,16 @@
 {
-  "id": "y8s3-red-horizon-scout-11",
-  "season": "Red Horizon",
-  "scout": 11,
-  "live": "2026-11-03",
+  "id": "y8s4-spearfall-scout-1",
+  "season": "Spearfall",
+  "scout": 1,
+  "live": "2026-11-26",
   "tasks": [
-    "Do 3 open-world activities held by Black Tusk: control points, hostage rescues, public executions, broadcasts or convoys.",
-    "Finish 1 Invaded Mission. Any main mission where Black Tusk have taken over counts.",
-    "Kill Eagle Eye, the Black Tusk bounty in West End. Take out his drones first."
+    "Kill 10 Hyenas in Downtown West. A Hyena-held control point there is the quickest way.",
+    "Kill 10 Outcasts in Constitution Hall. Clear any Outcast-held control point in the district.",
+    "Kill 10 True Sons in Southwest. Take a True Sons control point or start one of their activities."
   ],
-  "finale": "Take down Bobby Guzmán, the Cleaners boss, at Washington National Airport. Fast travel from the Manhunt tab.",
-  "next": "2026-11-10",
-  "ended": "That's Red Horizon finished. The next season, Spearfall, is due to start on 26 November.",
+  "next": "2026-12-01",
   "sources": [
-    "https://www.sportskeeda.com/mmo/the-division-2-y8s3-red-horizon-week-11-manhunt-hvt-guide-scout-11-objectives-solutions",
-    "https://www.keengamer.com/articles/guides/the-division-2-y8s4-spearfall-full-update-guide/"
+    "https://www.destructoid.com/the-division-2-y8s4-spearfall-week-1-manhunt-scout-1-solutions/",
+    "https://www.keengamer.com/articles/guides/the-division-2-y8s4-scout-1-manhunt-clue-solutions/"
   ]
 }
