@@ -17,7 +17,7 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 
 - Every build now also makes Intel.aab (signed with the CI key, which becomes Intel's Play upload key), published on the GitHub release beside Intel.apk.
 - Play art: android-release/play-listing/ (feature graphic and four screenshots), made by source/render.py from source/screens.html and source/shot.html, after Relay's. Titles: This week's scout, decoded. / One objective at a time. / Missed a scout? Catch up. / Know when new intel drops. Feature graphic: Every scout, decoded. No art shows the app's name.
-- To confirm on 29 Nov: the app's name ("Intel" is Intel Corporation's trademark, Play may flag it) and the app id (ganda.intel proposed instead of com.gandalondon.intel; changing it means one reinstall on Tony's phone, and it's permanent once on Play).
+- Name: stays Intel (28 Nov, Tony checked Play: lots of Intel apps already). Play title still to settle: Intel: Manhunt scout guide (draft, keeps the game name out of the title) or Intel: Division 2 scouts. App id still to confirm (ganda.intel proposed; one reinstall, permanent once on Play).
 - First upload needs Play Console in a signed-in browser (Tony's Mac Chrome). Optional after that: a Play service account in GitHub so builds go to internal testing automatically.
 
 - Signing: builds 6 to 8 were each signed with a throwaway key (no SIGNING_KEYSTORE_B64 / SIGNING_PASSWORD secrets on the repo), so Obtainium updates can't install over each other. Fix when the Mac is on: make Intel's key once (it becomes the Play upload key), back it up privately, add the two secrets in the repo's GitHub settings, then one reinstall on the phone. Do it together with the app id change so there's only one reinstall.
