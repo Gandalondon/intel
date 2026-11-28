@@ -1,9 +1,13 @@
 package com.gandalondon.intel
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Color as AColor
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -46,8 +50,6 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -59,8 +61,6 @@ private val Ink = Color(0xFFF2EFEA)
 private val Orange = Color(0xFFFF6C10)
 private val OnOrange = Color(0xFF1C1C1C)
 private val Saira = FontFamily(Font(R.font.saira_regular, FontWeight.Normal), Font(R.font.saira_medium, FontWeight.Medium))
-
-private const val WEEK_URL = "https://raw.githubusercontent.com/Gandalondon/intel/main/weeks/current.json"
 
 // tasks: this week's objectives. finale: the season's final boss, shown after the last objective.
 // next: date the next intel drops (defaults to next Tuesday). ended: replaces the countdown between seasons.
@@ -98,6 +98,17 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT),
         )
         setContent { App(this) }
+        IntelCheck.schedule(this)
+        // Ask once for notifications (Android 13+), so new intel can say when it is in
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            val prefs = getSharedPreferences("intel", Context.MODE_PRIVATE)
+            if (!prefs.getBoolean("asked", false)) {
+                prefs.edit().putBoolean("asked", true).apply()
+                registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+                    .launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
     }
 }
 
@@ -110,15 +121,11 @@ private fun App(ctx: Context) {
 
     // Fetch this week's file on every open. A new id means a new week: start again at task 1.
     LaunchedEffect(Unit) {
-        val text = withContext(Dispatchers.IO) {
-            try {
-                val c = URL("$WEEK_URL?t=${System.currentTimeMillis() / 60000}").openConnection() as HttpURLConnection
-                c.connectTimeout = 8000; c.readTimeout = 8000; c.useCaches = false
-                c.inputStream.bufferedReader().use { it.readText() }
-            } catch (e: Exception) { null }
-        }
+        val text = withContext(Dispatchers.IO) { fetchWeek() }
         val fresh = text?.let(::parse)
         if (fresh == null) { failed = true; return@LaunchedEffect }
+        // Seen it here, so the background check need not announce it
+        if (isDecoded(JSONObject(text))) markSeen(ctx, fresh.id)
         if (fresh.id != week?.id) {
             step = 0
             prefs.edit().putInt("step", 0).apply()

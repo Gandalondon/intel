@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon: the app icon's ring and cross, white for the system to tint -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M0,0 H50.76 V50.76 H0 Z M57.24,0 H108 V50.76 H57.24 Z M0,57.24 H50.76 V108 H0 Z M57.24,57.24 H108 V108 H57.24 Z" />
+        <path
+            android:pathData="M15,54 a39,39 0 1,0 78,0 a39,39 0 1,0 -78,0"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="18" />
+    </group>
+</vector>
