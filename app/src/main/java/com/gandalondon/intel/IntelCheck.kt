@@ -59,7 +59,7 @@ class IntelCheck(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
 
         val season = json.optString("season")
         val scout = json.optInt("scout", 0)
-        val body = if (season.isNotBlank() && scout > 0) "$season scout $scout is decoded. Three new objectives."
+        val body = if (season.isNotBlank() && scout > 0) "$season scout $scout is decoded."
         else "This week's objectives are decoded."
         notify(applicationContext, body)
         return Result.success()

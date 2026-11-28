@@ -83,6 +83,9 @@ private const val PRIVACY_URL = "https://gandalondon.com/intel/privacy"
 private const val FEEDBACK_EMAIL = "tony@gandalondon.com"
 
 // One scout: its objectives, plus the season's final boss after the last one (final scout only).
+/** "Not decoded yet..." placeholder: no Continue, so it can't be ticked off before it's real. */
+private fun undecoded(t: String) = t.startsWith("Not decoded")
+
 data class Scout(val id: String, val number: Int, val tasks: List<String>, val finale: String?) {
     val steps get() = tasks + listOfNotNull(finale)
 }
@@ -258,7 +261,7 @@ private fun App(ctx: Context) {
             if (barLabel != null) Text(barLabel, style = smallStyle.copy(color = Orange),
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             Spacer(Modifier.weight(1f))
-            if (screen == Screen.Current && w != null) {
+            if (screen == Screen.Current) {
                 IconButton(NotesIcon, "Scouts and info", 28, Modifier.offset(x = 12.dp)) { screen = Screen.Scouts }
             }
         }
@@ -293,7 +296,7 @@ private fun App(ctx: Context) {
                     Column(Modifier.weight(1f).padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
                         Text(steps.getOrElse(i) { "" }, style = taskStyle)
                     }
-                    MainButton(if (i >= steps.lastIndex) "Mission accomplished" else "Continue", smallStyle, noRipple) {
+                    if (!undecoded(steps.getOrElse(i) { "" })) MainButton(if (i >= steps.lastIndex) "Mission accomplished" else "Continue", smallStyle, noRipple) {
                         if (i >= steps.lastIndex) {
                             markDone(sc); prefs.edit().putInt("step_${sc.id}", steps.size).apply()
                             screen = Screen.Scouts
@@ -315,7 +318,7 @@ private fun App(ctx: Context) {
                         else -> Text(w.ended ?: countdown(w.next), style = taskStyle)
                     }
                 }
-                if (w != null && step < total) {
+                if (w != null && step < total && !undecoded(cur!!.steps[step])) {
                     MainButton(if (step == total - 1) "Mission accomplished" else "Continue", smallStyle, noRipple) {
                         if (step == total - 1) markDone(cur!!)
                         go(step + 1)
