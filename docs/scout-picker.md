@@ -38,7 +38,7 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 1. If review comes back: check the Play Console inbox and fix.
 2. Optional: Play service account so GitHub uploads each build to internal testing (works for all his apps). Would also remove the manual AAB upload.
 3. Relay repo: android-release/play-listing/arcrelay-play-listing-text.txt still has the old title; the live one is Relay: Arc Raiders Voice Guide.
-4. Intel's style guide (tools/style-guide/template.html, then make.py): add the type scale (48 Regular tasks, 24 Medium labels and scout rows, 20 Medium buttons, 16 Regular version line), buttons (56 tall, ghost 1 px White), the solid notes icon, 24 px list icons, the colour rule (Orange = next move, White = everything else; call it White, not Ink) and the no-widows rule.
+4. Done 28 Nov: style guide updated (type scale, buttons, top bar, scouts screen, colour rule, no widows).
 5. Shared app patterns page in the ganda repo: built from the real code of Hlid, Forn, Sniff, Relay and Intel; documents each as it is, never redesigns. Known differences so far: foot buttons (Hlid 56 pill, Forn 64 pill, Relay filled cards with arrows, Intel 56 square), icon colour (ink in Hlid and Forn, orange in Intel and Relay), version line placement.
 6. Phone check of build 17 before Send for review: objective and Continue, solid notes icon, scouts list (Medium 24, 24 px icons), version line smallest, feedback and privacy links, countdown with no widow.
 7. Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6): update its title line to Intel: Division 2 Scout Guide and tick off its Before submitting list.
