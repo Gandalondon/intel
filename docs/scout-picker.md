@@ -32,6 +32,7 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 - Late changes 28 Nov (builds 15 to 17): scouts list Medium 24 in 48 px rows, tick and arrow 24 px like the back arrow, version line Regular 16 (smallest text, as Relay), no widows in task and countdown text (last two words joined by a non-breaking space).
 - Colour rule for the style guide: Orange = your next move (main button, back arrow, notes icon, arrow on a scout to do); White = everything else (text, ticks, secondary ghost buttons). In code the White token is still called Ink.
 - 28 Nov 09:4x: 1.0 (17) sent for review by Tony (Changes in review). Managed publishing is off, so it goes live once Google approves.
+- 29 Nov 2026: LIVE on Google Play (seen by Tony 23:47): Intel: Division 2 Scout Guide, Ganda London, PEGI 3, What's new shows the release notes. Next: Tony switches his phone from the Obtainium build to the Play build (different signing, so uninstall first) and removes Intel from Obtainium.
 - Image alt text: Play Console's asset panel had no alt text field (checked 28 Nov); the text stays in android-release/play-listing/intel-play-alt-text.txt.
 
 ## Next session
