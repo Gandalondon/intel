@@ -1,17 +1,27 @@
 {
-  "id": "y8s4-spearfall-scout-1",
+  "id": "y8s4-spearfall-scout-2",
   "season": "Spearfall",
-  "scout": 1,
-  "live": "2026-11-24",
+  "scout": 2,
+  "live": "2026-12-01",
   "tasks": [
-    "Kill 10 Hyenas in Downtown West, DC. A Hyena-held control point there is the quickest way.",
-    "Kill 10 Outcasts in Constitution Hall, DC. Clear any Outcast-held control point in the district.",
-    "Kill 10 True Sons in Southwest, DC, south of the Mall. Take one of their control points or activities."
+    "Not decoded yet. Check again on Thursday.",
+    "Not decoded yet. Check again on Thursday.",
+    "Not decoded yet. Check again on Thursday."
   ],
-  "next": "2026-12-01",
+  "next": "2026-12-08",
   "sources": [
-    "https://www.destructoid.com/the-division-2-y8s4-spearfall-week-1-manhunt-scout-1-solutions/",
-    "https://www.keengamer.com/articles/guides/the-division-2-y8s4-scout-1-manhunt-clue-solutions/"
+    "https://www.destructoid.com/the-division-2-y8s4-spearfall-week-2-manhunt-scout-2-solutions/",
+    "https://www.sportskeeda.com/mmo/the-division-2-y8s4-spearfall-week-2-manhunt-guide-scout-2-objectives-solutions"
   ],
-  "past": []
+  "past": [
+    {
+      "id": "y8s4-spearfall-scout-1",
+      "scout": 1,
+      "tasks": [
+        "Kill 10 Hyenas in Downtown West, DC. A Hyena-held control point there is the quickest way.",
+        "Kill 10 Outcasts in Constitution Hall, DC. Clear any Outcast-held control point in the district.",
+        "Kill 10 True Sons in Southwest, DC, south of the Mall. Take one of their control points or activities."
+      ]
+    }
+  ]
 }
