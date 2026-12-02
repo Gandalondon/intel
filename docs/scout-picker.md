@@ -46,9 +46,9 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 
 ## Open issues (knock-on check, 2 Dec)
 
-1. README.md still calls Intel "a personal Android app" and starts with Obtainium install steps: update it for the Play release (Play first, Obtainium for test builds).
-2. Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6): title line still says Intel: Manhunt scout guide and argues against the game's name in the title; update to Intel: Division 2 Scout Guide and tick off its Before submitting list.
-3. Watch Thursday 3 Dec's scheduled run: first run under the new tip rules. Check its summary names where each tip came from.
+1. Done 2 Dec: README.md rewritten for the Play release (Play link first, Obtainium for test builds, signing and versions).
+2. Done 2 Dec: Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6) now matches Play: title, reasoning (Relay precedent), missed-scouts bullet, PEGI 3, the four screenshots, privacy page link, checklist ticked. One item left unticked: an in-app sources and disclaimer line was never built (disclaimer is in the listing only). Optional, Play approved it as is.
+3. Watch Thursday 3 Dec's scheduled runs: first under the new tip rules. A check is scheduled for 3 Dec 19:05 ("Check Intel's Thursday objectives runs"). Note: CLAUDE.md step 1 names only Destructoid and Sportskeeda, the scheduled task also uses KeenGamer and backups; align if it causes confusion.
 4. Obtainium builds and Play builds have different signing keys, so they can't update each other. Test builds via Obtainium still work on a phone without the Play version.
 5. ganda repo docs/app-patterns.html: fill the "Not checked yet" cells from Sniff's and Relay's code.
 6. Optional: a Play service account so each GitHub build uploads to Play's internal testing by itself (would replace the browser upload; works for all apps; needs Tony at the Mac about 20 minutes).
