@@ -6,7 +6,7 @@
   "tasks": [
     "Secure 1 Control Point in West Potomac Park, DC. Any faction's control point counts.",
     "Stop 2 Resource Convoys, any faction. Wherever they spawn on the map counts.",
-    "Complete 2 Outcast Propaganda Broadcasts. Clear the guards; one drops the key for the speakers."
+    "Complete 2 Outcast Propaganda Broadcasts. Any you spot on the map count."
   ],
   "next": "2026-12-08",
   "sources": [
@@ -18,9 +18,9 @@
       "id": "y8s4-spearfall-scout-1",
       "scout": 1,
       "tasks": [
-        "Kill 10 Hyenas in Downtown West, DC. A Hyena-held control point there is the quickest way.",
-        "Kill 10 Outcasts in Constitution Hall, DC. Clear any Outcast-held control point in the district.",
-        "Kill 10 True Sons in Southwest, DC, south of the Mall. Take one of their control points or activities."
+        "Kill 10 Hyenas in Downtown West, DC. Patrols, activities and bounties there all count.",
+        "Kill 10 Outcasts in Constitution Hall, DC. Patrols, activities and bounties there all count.",
+        "Kill 10 True Sons in Southwest, DC, south of the Mall. Patrols, activities and bounties there all count."
       ]
     }
   ]
