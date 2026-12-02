@@ -35,12 +35,21 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 - 29 Nov 2026: LIVE on Google Play (seen by Tony 23:47): Intel: Division 2 Scout Guide, Ganda London, PEGI 3, What's new shows the release notes. Next: Tony switches his phone from the Obtainium build to the Play build (different signing, so uninstall first) and removes Intel from Obtainium.
 - Image alt text: Play Console's asset panel had no alt text field (checked 28 Nov); the text stays in android-release/play-listing/intel-play-alt-text.txt.
 
-## Next session
+## State (2 Dec 2026, end of session)
 
-1. Check Play review: if approved, check the public listing; if rejected, read the Play Console inbox and fix.
-2. Optional: Play service account so GitHub uploads each build to internal testing (works for all his apps). Would also remove the manual AAB upload.
-3. Done 28 Nov: Relay's listing text title fixed.
-4. Done 28 Nov: style guide updated (type scale, buttons, top bar, scouts screen, colour rule, no widows).
-5. Done 28 Nov: ganda repo docs/app-patterns.html (some cells say Not checked yet: fill from code). Was: built from the real code of Hlid, Forn, Sniff, Relay and Intel; documents each as it is, never redesigns. Known differences so far: foot buttons (Hlid 56 pill, Forn 64 pill, Relay filled cards with arrows, Intel 56 square), icon colour (ink in Hlid and Forn, orange in Intel and Relay), version line placement.
-6. Phone check of build 17 before Send for review: objective and Continue, solid notes icon, scouts list (Medium 24, 24 px icons), version line smallest, feedback and privacy links, countdown with no widow.
-7. Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6): update its title line to Intel: Division 2 Scout Guide and tick off its Before submitting list.
+- Live on Google Play since 29 Nov: Intel: Division 2 Scout Guide (ganda.intel), 1.0 (17). About 3 installs by 2 Dec (one is Tony's). Tony's phone runs the Play build (Obtainium build uninstalled).
+- Weekly content: scheduled task "Intel weekly objectives" runs 12:36 and 18:36 on Tue, Thu and Fri (London), writes weeks/current.json and pushes. No app update needed for new weeks; the app notifies players once all three tasks are decoded.
+- Tip rules (2 Dec, after a wrong "Hyena-held control point" tip): kill tasks suggest a mission of that faction in that district (Tony tested Bank Headquarters for Hyenas in Downtown West), never a control point. Other tips need two sources giving the same tip. Both are in CLAUDE.md and the scheduled task's prompt.
+- Spearfall's in-game track shows 13 weeks (more than the usual 11 scouts).
+- Weekly Play stats: scheduled task "Play stats (all apps)", Mondays 09:43, covers Intel, Sniff, Relay, Hlid and Forn (needs the Mac and Chrome). First run with every app: 7 Dec.
+- Checks: play-release-check skill before any Play upload; knock-on check at every handover (Tony's rule).
+
+## Open issues (knock-on check, 2 Dec)
+
+1. README.md still calls Intel "a personal Android app" and starts with Obtainium install steps: update it for the Play release (Play first, Obtainium for test builds).
+2. Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6): title line still says Intel: Manhunt scout guide and argues against the game's name in the title; update to Intel: Division 2 Scout Guide and tick off its Before submitting list.
+3. Watch Thursday 3 Dec's scheduled run: first run under the new tip rules. Check its summary names where each tip came from.
+4. Obtainium builds and Play builds have different signing keys, so they can't update each other. Test builds via Obtainium still work on a phone without the Play version.
+5. ganda repo docs/app-patterns.html: fill the "Not checked yet" cells from Sniff's and Relay's code.
+6. Optional: a Play service account so each GitHub build uploads to Play's internal testing by itself (would replace the browser upload; works for all apps; needs Tony at the Mac about 20 minutes).
+7. R8 shrinking is on in Intel only; Sniff, Relay, Hlid and Forn could turn it on at their next release (Sniff needs keep rules for its billing plugin first).
