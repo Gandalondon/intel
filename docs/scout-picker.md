@@ -48,7 +48,7 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 
 1. Done 2 Dec: README.md rewritten for the Play release (Play link first, Obtainium for test builds, signing and versions).
 2. Done 2 Dec: Claude Doc listing (7RV8Txpu2qkA4w5NyECNe6) now matches Play: title, reasoning (Relay precedent), missed-scouts bullet, PEGI 3, the four screenshots, privacy page link, checklist ticked. One item left unticked: an in-app sources and disclaimer line was never built (disclaimer is in the listing only). Optional, Play approved it as is.
-3. Watch Thursday 3 Dec's scheduled runs: first under the new tip rules. A check is scheduled for 3 Dec 19:05 ("Check Intel's Thursday objectives runs"). Note: CLAUDE.md step 1 names only Destructoid and Sportskeeda, the scheduled task also uses KeenGamer and backups; align if it causes confusion.
+3. Tip rules not tested yet: Thursday 3 Dec's runs changed nothing (scout 2 already fully decoded, no tips, nothing wrong in it). Next real test is scout 3 on Tuesday 8 Dec; a check is scheduled for 8 Dec 19:05 ("Check Intel's scout 3 tips"). Note: CLAUDE.md step 1 names only Destructoid and Sportskeeda, the scheduled task also uses KeenGamer and backups; align if it causes confusion.
 4. Obtainium builds and Play builds have different signing keys, so they can't update each other. Test builds via Obtainium still work on a phone without the Play version.
 5. ganda repo docs/app-patterns.html: fill the "Not checked yet" cells from Sniff's and Relay's code.
 6. Optional: a Play service account so each GitHub build uploads to Play's internal testing by itself (would replace the browser upload; works for all apps; needs Tony at the Mac about 20 minutes).
