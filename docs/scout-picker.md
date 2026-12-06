@@ -53,3 +53,8 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 5. ganda repo docs/app-patterns.html: fill the "Not checked yet" cells from Sniff's and Relay's code.
 6. Optional: a Play service account so each GitHub build uploads to Play's internal testing by itself (would replace the browser upload; works for all apps; needs Tony at the Mac about 20 minutes).
 7. R8 shrinking is on in Intel only; Sniff, Relay, Hlid and Forn could turn it on at their next release (Sniff needs keep rules for its billing plugin first).
+
+## Cloud Play publishing (6 Dec 2026)
+
+- A commit with [play] in its message (or a manual run with "play" ticked) builds, signs with the existing SIGNING_KEYSTORE_B64 / SIGNING_PASSWORD secrets and uploads to Play internal testing through the shared keyless Ganda robot account (setup: Gandalondon/sniff, android-release/play-publishing-setup.md). Tony promotes to production in Play Console.
+- First upload: 1.0 (18), run 18, landed on internal testing. A [play] commit that only touches docs, weeks or *.md files does not build (paths-ignore), so nothing uploads; use the manual run instead.
