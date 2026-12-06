@@ -1,3 +1,9 @@
+# Intel: builds Intel.apk and Intel.aab on every app change, signed with Intel's Play upload key
+# (repo secrets SIGNING_KEYSTORE_B64 and SIGNING_PASSWORD, key made 28 Nov 2026, alias intel).
+# Play upload (since 6 Dec 2026, same setup as Sniff and Relay): only when the commit message contains [play],
+# or a manual run with "play" ticked. It signs in to Google keylessly (no key file) and puts the build on
+# internal testing; Tony promotes it to production in Play Console. Setup: Gandalondon/sniff,
+# android-release/play-publishing-setup.md
 name: Build APK
 
 on:
@@ -9,9 +15,15 @@ on:
       - "tools/**"
       - "*.md"
   workflow_dispatch:
+    inputs:
+      play:
+        description: Upload this build to Play internal testing
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   build:
@@ -60,3 +72,21 @@ jobs:
           files: |
             Intel.apk
             Intel.aab
+
+      - name: Sign in to Google (keyless)
+        if: env.SIGNING_KEYSTORE_PATH != '' && (contains(github.event.head_commit.message, '[play]') || inputs.play)
+        id: google
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/132320628530/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-play-uploader@ganda-play-publishing.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+
+      - name: Upload to Play internal testing
+        if: steps.google.outcome == 'success'
+        env:
+          PLAY_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: |
+          VER=$(grep -m1 'versionName = "' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
+          python3 .github/scripts/play_upload.py ganda.intel Intel.aab ${{ github.run_number }} "$VER (${{ github.run_number }})" internal

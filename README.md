@@ -15,7 +15,7 @@ Every build is also published as `Intel.apk` on this repo's releases, for trying
 ## How it updates
 
 - **The weekly objectives:** `weeks/current.json`. The app downloads it every time it opens and checks every few hours in the background, so new objectives never need a new build. A scheduled task writes it on Tuesdays, Thursdays and Fridays and pushes it here. A new `id` resets progress to Objective 1. Offline, it shows the last week it downloaded.
-- **The app:** every push to `main` that changes the app builds `Intel.apk` (Obtainium) and `Intel.aab` (Google Play) and publishes both as a release. Both are signed with Intel's key, stored as the repo secrets `SIGNING_KEYSTORE_B64` and `SIGNING_PASSWORD`, never in the code. Play re-signs the bundle with Google's key.
+- **The app:** every push to `main` that changes the app builds `Intel.apk` (Obtainium) and `Intel.aab` (Google Play) and publishes both as a release. Both are signed with Intel's key, stored as the repo secrets `SIGNING_KEYSTORE_B64` and `SIGNING_PASSWORD`, never in the code. Play re-signs the bundle with Google's key. A commit with [play] in its message (or a manual run with "play" ticked) also uploads the bundle to Play internal testing, keylessly through the shared Ganda robot account (setup: Gandalondon/sniff, android-release/play-publishing-setup.md). Tony promotes it to production in Play Console.
 - **Versions:** the version is set by hand in `app/build.gradle.kts` (1.0 at launch, 1.0.1 for fixes, 1.1 for features); the build number is the GitHub run number. The app shows it as Version 1.0 (17).
 
 ## Files
