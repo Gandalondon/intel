@@ -1,0 +1,54 @@
+# Stale-week alarm: every Wednesday morning, checks that weeks/current.json holds this week's scout
+# with every task decoded. The scheduled task writes it on Tuesdays; if those runs failed (as on
+# 8 Dec 2026, a usage limit) nobody was told. This needs no Claude, so it still fires when Claude can't.
+# On a problem it opens an issue (GitHub emails Tony); one open alarm at a time.
+name: Stale-week alarm
+
+on:
+  schedule:
+    - cron: "17 9 * * 3" # Wednesdays 09:17 UTC (09:17 London in winter, 10:17 in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the week
+        id: check
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, datetime
+          d = json.load(open("weeks/current.json"))
+          today = datetime.date.today()
+          tuesday = today - datetime.timedelta(days=(today.weekday() - 1) % 7)
+          problems = []
+          if not d.get("ended"):
+              live = datetime.date.fromisoformat(d.get("live", "2000-01-01"))
+              if live < tuesday:
+                  problems.append(f"current.json still shows {d.get('id')} (live {live}), but a new scout went live on {tuesday}.")
+              elif any(t.startswith("Not decoded") for t in d.get("tasks", [])):
+                  problems.append(f"{d.get('id')} still has objectives marked Not decoded.")
+          msg = " ".join(problems)
+          print(f"problem={msg}")
+          EOF
+
+      - name: Open an issue
+        if: steps.check.outputs.problem != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBLEM: ${{ steps.check.outputs.problem }}
+        run: |
+          TITLE="Intel week not updated"
+          OPEN=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq "[.[] | select(.title == \"$TITLE\")] | length")
+          if [ "$OPEN" = "0" ]; then
+            gh api "repos/${{ github.repository }}/issues" -f title="$TITLE" \
+              -f body="$PROBLEM The Tuesday scheduled runs may have failed. Run the Intel weekly objectives task by hand, then close this issue."
+          else
+            echo "An alarm is already open."
+          fi
