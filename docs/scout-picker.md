@@ -63,3 +63,8 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 
 - Both Tuesday 8 Dec runs failed on a usage limit, so Intel showed Scout 2 until Tony's manual run at 00:59 on 10 Dec. Phones that had Intel open in the background kept Scout 2 even after that, because the app only fetched on a cold start.
 - Fixes: Wednesday runs (12:36 and 18:36) as a buffer; a stale-week alarm (.github/workflows/stale-week.yml, Wednesdays 09:17 UTC, opens an issue "Intel week not updated" if current.json is not this week's or not fully decoded; no Claude needed); 1.0.1 fetches the week on every resume, not just at launch. Pull to refresh not added (not needed once resume fetches).
+
+## Production from the phone (10 Dec 2026)
+
+- Tony wants releases to go out without opening Play Console. build.yml: [prod] in the commit message (or a manual run with "production" ticked) uploads straight to the production track; [play] still means internal testing. Google still reviews every production release.
+- Needs a one-time Play Console permission: Users and permissions, github-play-uploader@ganda-play-publishing.iam.gserviceaccount.com, Intel, "Release to production, exclude devices, and use Play App Signing". Until then a [prod] run fails at the upload step.

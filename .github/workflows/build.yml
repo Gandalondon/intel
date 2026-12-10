@@ -1,7 +1,7 @@
 # Intel: builds Intel.apk and Intel.aab on every app change, signed with Intel's Play upload key
 # (repo secrets SIGNING_KEYSTORE_B64 and SIGNING_PASSWORD, key made 28 Nov 2026, alias intel).
 # Play upload (since 6 Dec 2026, same setup as Sniff and Relay): only when the commit message contains [play],
-# or a manual run with "play" ticked. It signs in to Google keylessly (no key file) and puts the build on
+# or a manual run with "play" ticked. [prod] or "production" ticked releases to production instead (from 10 Dec 2026). It signs in to Google keylessly (no key file) and puts the build on
 # internal testing; Tony promotes it to production in Play Console. Setup: Gandalondon/sniff,
 # android-release/play-publishing-setup.md
 name: Build APK
@@ -18,6 +18,10 @@ on:
     inputs:
       play:
         description: Upload this build to Play internal testing
+        type: boolean
+        default: false
+      production:
+        description: Release this build straight to production (needs the Play permission, see below)
         type: boolean
         default: false
 
@@ -74,7 +78,7 @@ jobs:
             Intel.aab
 
       - name: Sign in to Google (keyless)
-        if: env.SIGNING_KEYSTORE_PATH != '' && (contains(github.event.head_commit.message, '[play]') || inputs.play)
+        if: env.SIGNING_KEYSTORE_PATH != '' && (contains(github.event.head_commit.message, '[play]') || contains(github.event.head_commit.message, '[prod]') || inputs.play || inputs.production)
         id: google
         uses: google-github-actions/auth@v2
         with:
@@ -91,4 +95,8 @@ jobs:
           VER=$(grep -m1 'versionName = "' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
           # What's new on Play: android-release/release-notes.txt (update it with each release)
           export RELEASE_NOTES="$(cat android-release/release-notes.txt 2>/dev/null)"
-          python3 .github/scripts/play_upload.py ganda.intel Intel.aab ${{ github.run_number }} "$VER (${{ github.run_number }})" internal
+          # [prod] in the commit message (or a manual run with "production" ticked) releases straight to production;
+          # Google still reviews it. Needs "Release to production" for the robot account on Intel in Play Console.
+          TRACK=internal
+          if [ "${{ contains(github.event.head_commit.message, '[prod]') || inputs.production }}" = "true" ]; then TRACK=production; fi
+          python3 .github/scripts/play_upload.py ganda.intel Intel.aab ${{ github.run_number }} "$VER (${{ github.run_number }})" $TRACK
