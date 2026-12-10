@@ -67,4 +67,4 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 ## Production from the phone (10 Dec 2026)
 
 - Tony wants releases to go out without opening Play Console. build.yml: [prod] in the commit message (or a manual run with "production" ticked) uploads straight to the production track; [play] still means internal testing. Google still reviews every production release.
-- Needs a one-time Play Console permission: Users and permissions, github-play-uploader@ganda-play-publishing.iam.gserviceaccount.com, Intel, "Release to production, exclude devices, and use Play App Signing". Until then a [prod] run fails at the upload step.
+- Needs a one-time Play Console permission: Users and permissions, github-play-uploader@ganda-play-publishing.iam.gserviceaccount.com, Intel, "Release to production, exclude devices, and use Play App Signing". Granted by Tony 10 Dec 2026; first production release from here: 1.0.1 (20), run 20, sent to Google for review.
