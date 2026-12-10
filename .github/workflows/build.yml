@@ -89,4 +89,6 @@ jobs:
           PLAY_TOKEN: ${{ steps.google.outputs.access_token }}
         run: |
           VER=$(grep -m1 'versionName = "' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
+          # What's new on Play: android-release/release-notes.txt (update it with each release)
+          export RELEASE_NOTES="$(cat android-release/release-notes.txt 2>/dev/null)"
           python3 .github/scripts/play_upload.py ganda.intel Intel.aab ${{ github.run_number }} "$VER (${{ github.run_number }})" internal

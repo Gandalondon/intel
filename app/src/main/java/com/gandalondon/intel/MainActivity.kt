@@ -36,6 +36,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -193,8 +195,13 @@ private fun App(ctx: Context) {
     var pastStep by remember { mutableIntStateOf(0) }
     var doneTick by remember { mutableIntStateOf(0) } // bumps to redraw ticks after a change
 
-    // Fetch this week's file on every open. A new id means a new week: start again at objective 1.
-    LaunchedEffect(Unit) {
+    // Fetch this week's file on every open, and again whenever Intel comes back to the front,
+    // so a week that lands while the app sits in the background still shows.
+    // A new id means a new week: start again at objective 1.
+    var opened by remember { mutableIntStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { opened++ }
+    LaunchedEffect(opened) {
+        if (opened == 0) return@LaunchedEffect // wait for the first resume, so the first open fetches once
         val text = withContext(Dispatchers.IO) { fetchWeek() }
         val fresh = text?.let(::parse)
         if (fresh == null) { failed = true; return@LaunchedEffect }
