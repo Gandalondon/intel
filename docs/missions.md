@@ -17,4 +17,4 @@ Confirmed district and faction for story and side missions named in Intel's task
 - Gamepressure district maps (gamepressure.com/tom-clancys-the-division-2/...): collectibles and markers, not missions.
 - The weekly guides themselves (Destructoid, KeenGamer) sometimes name the district.
 
-If a mission's district can't be confirmed, say how to get there instead: "Fast travel there from the map's mission list." (added 10 Dec 2026, not yet checked by Tony in game).
+If a mission's district can't be confirmed, say how to get there instead: "Fast travel there from the map's mission list." (Tony, 10 Dec 2026: every mission has fast travel).
