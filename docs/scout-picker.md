@@ -38,7 +38,7 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 ## State (2 Dec 2026, end of session)
 
 - Live on Google Play since 29 Nov: Intel: Division 2 Scout Guide (ganda.intel), 1.0 (17). About 3 installs by 2 Dec (one is Tony's). Tony's phone runs the Play build (Obtainium build uninstalled).
-- Weekly content: scheduled task "Intel weekly objectives" runs 12:36 and 18:36 on Tue, Thu and Fri, plus 12:36 Wed (London, Wed added 10 Dec), writes weeks/current.json and pushes. No app update needed for new weeks; the app notifies players once all three tasks are decoded.
+- Weekly content: scheduled task "Intel weekly objectives" runs 12:36 and 18:36 Tue to Fri (London; Wednesday added 10 Dec as a buffer), writes weeks/current.json and pushes. No app update needed for new weeks; the app notifies players once all three tasks are decoded.
 - Tip rules (2 Dec, after a wrong "Hyena-held control point" tip): kill tasks suggest a mission of that faction in that district (Tony tested Bank Headquarters for Hyenas in Downtown West), never a control point. Other tips need two sources giving the same tip. Both are in CLAUDE.md and the scheduled task's prompt.
 - Spearfall's in-game track shows 13 weeks (more than the usual 11 scouts).
 - Weekly Play stats: scheduled task "Play stats (all apps)", Mondays 09:43, covers Intel, Sniff, Relay, Hlid and Forn (needs the Mac and Chrome). First run with every app: 7 Dec.
@@ -62,4 +62,4 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 ## Missed week (10 Dec 2026)
 
 - Both Tuesday 8 Dec runs failed on a usage limit, so Intel showed Scout 2 until Tony's manual run at 00:59 on 10 Dec. Phones that had Intel open in the background kept Scout 2 even after that, because the app only fetched on a cold start.
-- Fixes: a 12:36 Wednesday run as a buffer; a stale-week alarm (.github/workflows/stale-week.yml, Wednesdays 09:17 UTC, opens an issue "Intel week not updated" if current.json is not this week's or not fully decoded; no Claude needed); 1.0.1 fetches the week on every resume, not just at launch. Pull to refresh not added (not needed once resume fetches).
+- Fixes: Wednesday runs (12:36 and 18:36) as a buffer; a stale-week alarm (.github/workflows/stale-week.yml, Wednesdays 09:17 UTC, opens an issue "Intel week not updated" if current.json is not this week's or not fully decoded; no Claude needed); 1.0.1 fetches the week on every resume, not just at launch. Pull to refresh not added (not needed once resume fetches).
