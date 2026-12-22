@@ -1,20 +1,28 @@
 {
-  "id": "y8s4-spearfall-scout-4",
+  "id": "y8s4-spearfall-scout-5",
   "season": "Spearfall",
-  "scout": 4,
-  "live": "2026-12-15",
+  "scout": 5,
+  "live": "2026-12-22",
   "tasks": [
-    "Kill 5 elite Black Tusk, anywhere. Elites have yellow health bars and turn up more on higher difficulties.",
-    "Destroy 2 Black Tusk Warhound Convoys in West Potomac Park, DC (robot dog map icon). None there? Log out and back in to reroll.",
-    "Complete the Gundwin bounty in West Potomac Park, DC. He is this season's first high-value target."
+    "Not decoded yet. Check again this evening.",
+    "Not decoded yet. Check again this evening.",
+    "Not decoded yet. Check again this evening."
   ],
-  "next": "2026-12-22",
+  "next": "2026-12-29",
   "sources": [
-    "https://www.destructoid.com/the-division-2-y8s4-spearfall-week-4-hvt-manhunt-scout-4-solutions/",
-    "https://www.keengamer.com/articles/guides/the-division-2-y8s4-hvt-1-week-4-manhunt-clue-solutions/",
-    "https://primagames.com/tips/the-division-2-y8s4-scout-4-hvt-manhunt-riddle-solutions"
+    "https://www.destructoid.com/the-division-2-y8s4-spearfall-week-5-manhunt-scout-5-solutions/",
+    "https://www.sportskeeda.com/mmo/the-division-2-y8s4-spearfall-week-5-manhunt-guide-scout-5-objectives-solutions"
   ],
   "past": [
+    {
+      "id": "y8s4-spearfall-scout-4",
+      "scout": 4,
+      "tasks": [
+        "Kill 5 elite Black Tusk, anywhere. Elites have yellow health bars and turn up more on higher difficulties.",
+        "Destroy 2 Black Tusk Warhound Convoys in West Potomac Park, DC (robot dog map icon). None there? Log out and back in to reroll.",
+        "Complete the Gundwin bounty in West Potomac Park, DC. He is this season's first high-value target."
+      ]
+    },
     {
       "id": "y8s4-spearfall-scout-3",
       "scout": 3,
