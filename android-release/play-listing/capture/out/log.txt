@@ -1,0 +1,166 @@
+++ dirname android-release/play-listing/capture/capture.sh
++ cd android-release/play-listing/capture
++ OUT=out
++ mkdir -p out
++ A='timeout 60 adb shell'
++ mkdir -p srv
++ serve scout3
++ cp weeks/scout3.json srv/week.json
++ cd srv
++ python3 -m http.server 8000 --bind 0.0.0.0
++ adb root
+restarting adbd as root
++ sleep 3
++ timeout 60 adb shell wm size 1170x2532
++ timeout 60 adb shell wm density 480
++ timeout 60 adb shell settings put global auto_time 0
++ timeout 60 adb shell setprop persist.sys.timezone Europe/London
++ timeout 60 adb shell date 122218412026.00
+Tue Dec 22 18:41:00 GMT 2026
++ timeout 60 adb shell settings put global sysui_demo_allowed 1
++ timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command enter
+Broadcasting: Intent { act=com.android.systemui.demo flg=0x400000 (has extras) }
+Broadcast completed: result=0
++ timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
+Broadcasting: Intent { act=com.android.systemui.demo flg=0x400000 (has extras) }
+Broadcast completed: result=0
++ timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false
+Broadcasting: Intent { act=com.android.systemui.demo flg=0x400000 (has extras) }
+Broadcast completed: result=0
++ timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e mobile show -e datatype none -e level 4
+Broadcasting: Intent { act=com.android.systemui.demo flg=0x400000 (has extras) }
+Broadcast completed: result=0
++ timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false
+Broadcasting: Intent { act=com.android.systemui.demo flg=0x400000 (has extras) }
+Broadcast completed: result=0
++ timeout 60 adb shell settings put secure navigation_mode 2
++ adb install -r app-debug.apk
+Performing Streamed Install
+Success
++ timeout 60 adb shell pm grant ganda.intel android.permission.POST_NOTIFICATIONS
++ launch
++ timeout 60 adb shell am force-stop ganda.intel
++ timeout 60 adb shell am start -n ganda.intel/com.gandalondon.intel.MainActivity
+Starting: Intent { cmp=ganda.intel/com.gandalondon.intel.MainActivity }
++ sleep 6
++ shot scout3-obj1
++ sleep 3
++ adb exec-out screencap -p
++ tap_text Continue
++ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3754 bytes in 0.046s)
+++ python3 - Continue
++ b='585 2304'
++ echo 'tap Continue at 585 2304'
+tap Continue at 585 2304
++ '[' -n '585 2304' ']'
++ timeout 60 adb shell input tap 585 2304
++ sleep 2
++ tap_text Continue
++ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3753 bytes in 0.043s)
+++ python3 - Continue
++ b='585 2304'
++ echo 'tap Continue at 585 2304'
+tap Continue at 585 2304
++ '[' -n '585 2304' ']'
++ timeout 60 adb shell input tap 585 2304
++ sleep 2
++ shot scout3-obj3
++ sleep 3
++ adb exec-out screencap -p
++ serve finale
++ cp weeks/finale.json srv/week.json
++ launch
++ timeout 60 adb shell am force-stop ganda.intel
++ timeout 60 adb shell am start -n ganda.intel/com.gandalondon.intel.MainActivity
+Starting: Intent { cmp=ganda.intel/com.gandalondon.intel.MainActivity }
++ sleep 6
++ shot finale-obj1
++ sleep 3
++ adb exec-out screencap -p
++ tap_text Continue
++ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3772 bytes in 0.042s)
+++ python3 - Continue
++ b='585 2304'
++ echo 'tap Continue at 585 2304'
+tap Continue at 585 2304
++ '[' -n '585 2304' ']'
++ timeout 60 adb shell input tap 585 2304
++ sleep 2
++ tap_text Continue
++ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 4.0 MB/s (3734 bytes in 0.001s)
+++ python3 - Continue
++ b='585 2304'
++ echo 'tap Continue at 585 2304'
+tap Continue at 585 2304
++ '[' -n '585 2304' ']'
++ timeout 60 adb shell input tap 585 2304
++ sleep 2
++ tap_text Continue
++ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
++ adb pull /sdcard/ui.xml ui.xml
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3728 bytes in 0.043s)
+++ python3 - Continue
++ b='585 2304'
++ echo 'tap Continue at 585 2304'
+tap Continue at 585 2304
++ '[' -n '585 2304' ']'
++ timeout 60 adb shell input tap 585 2304
++ sleep 2
++ shot finale-boss
++ sleep 3
++ adb exec-out screencap -p
++ timeout 60 adb shell am force-stop ganda.intel
++ serve scout5
++ cp weeks/scout5.json srv/week.json
++ timeout 60 adb shell dumpsys jobscheduler ganda.intel
+++ grep -oE 'JOB #u0a[0-9]+/[0-9]+: [0-9a-f]+ ganda.intel' jobs.txt
+++ sed -E 's|.*/([0-9]+):.*|\1|'
+++ sort -u
++ sleep 15
++ timeout 60 adb shell dumpsys notification --noredact
++ grep -A3 ganda.intel
++ head -20
+      AppSettings: ganda.intel (10192) importance=DEFAULT userSet=false
+Restored without uid:
+
+  Notification listeners:
++ timeout 60 adb shell locksettings set-pin 1234
+Pin set to '1234'
++ timeout 60 adb shell input keyevent KEYCODE_SLEEP
++ sleep 3
++ timeout 60 adb shell input keyevent KEYCODE_WAKEUP
++ sleep 4
++ timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
+Broadcasting: Intent { act=com.android.systemui.demo flg=0x400000 (has extras) }
+Broadcast completed: result=0
++ shot lock-notification
++ sleep 3
++ adb exec-out screencap -p
++ timeout 60 adb shell input keyevent KEYCODE_SLEEP
++ sleep 2
++ timeout 60 adb shell input keyevent KEYCODE_WAKEUP
++ sleep 6
++ shot lock-notification-2
++ sleep 3
++ adb exec-out screencap -p
++ cp jobs.txt ui.xml out/
++ ls -la out
+total 3648
+drwxr-xr-x 2 runner runner    4096 Dec 23 12:00 .
+drwxr-xr-x 5 runner runner    4096 Dec 23 11:59 ..
+-rw-r--r-- 1 runner runner  154448 Dec 23 11:59 finale-boss.png
+-rw-r--r-- 1 runner runner  165521 Dec 23 11:59 finale-obj1.png
+-rw-r--r-- 1 runner runner   46824 Dec 23 12:00 jobs.txt
+-rw-r--r-- 1 runner runner 1526927 Dec 23 12:00 lock-notification-2.png
+-rw-r--r-- 1 runner runner 1529242 Dec 23 12:00 lock-notification.png
+-rw-r--r-- 1 runner runner  146441 Dec 23 11:59 scout3-obj1.png
+-rw-r--r-- 1 runner runner  142288 Dec 23 11:59 scout3-obj3.png
+-rw-r--r-- 1 runner runner    3728 Dec 23 12:00 ui.xml
