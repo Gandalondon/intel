@@ -66,6 +66,7 @@ sleep 15
 $A dumpsys notification --noredact | grep -A3 "ganda.intel" | head -20
 $A am broadcast -n ganda.intel/com.gandalondon.intel.PlainWallpaper; sleep 5   # plain charcoal, no light shapes
 $A settings put global user_switcher_enabled 0                                  # no user icon on the lock screen
+$A dumpsys battery unplug; $A dumpsys battery set level 100                     # not on charge, so no "Charged" line
 $A locksettings set-pin 1234 || true
 $A input keyevent KEYCODE_SLEEP; sleep 3; $A input keyevent KEYCODE_WAKEUP; sleep 4
 $A am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
