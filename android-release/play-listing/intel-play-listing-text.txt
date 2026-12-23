@@ -1,6 +1,6 @@
 App name (30): Intel: Division 2 Scout Guide
 
-Short description (80): Unofficial guide to The Division 2's weekly Manhunt scouts, in plain words.
+Short description (80): The Division 2 weekly Manhunt scouts, decoded into plain steps. Unofficial.
 
 Full description:
 Every week The Division 2 hides its Manhunt scout objectives behind cryptic clues. Intel tells you what they actually mean.
