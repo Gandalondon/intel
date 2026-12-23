@@ -64,14 +64,12 @@ serve scout5                   # then Spearfall scout 5 is decoded while Intel i
 $A am broadcast -n ganda.intel/com.gandalondon.intel.CheckNow   # Intel's own background check, run now
 sleep 15
 $A dumpsys notification --noredact | grep -A3 "ganda.intel" | head -20
-$A cmd wallpaper set-dim-amount 0.6 || true
+$A am broadcast -n ganda.intel/com.gandalondon.intel.PlainWallpaper; sleep 5   # plain charcoal, no light shapes
+$A settings put global user_switcher_enabled 0                                  # no user icon on the lock screen
 $A locksettings set-pin 1234 || true
 $A input keyevent KEYCODE_SLEEP; sleep 3; $A input keyevent KEYCODE_WAKEUP; sleep 4
 $A am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
 shot lock-notification
-# Same again in flight mode with wifi on, which drops the emulator's carrier name
-$A cmd connectivity airplane-mode enable; sleep 3; $A svc wifi enable; sleep 8
-$A input keyevent KEYCODE_SLEEP; sleep 2; $A input keyevent KEYCODE_WAKEUP; sleep 6; shot lock-notification-2
 cp jobs.txt ui.xml $OUT/ 2>/dev/null
 ls -la $OUT
 adb emu kill || true

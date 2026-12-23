@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- listing-art branch only: lets the debug build read the capture workflow's local http server,
-     and lets adb run the background check now (CheckNow) -->
+     lets adb run the background check now (CheckNow) and set a plain wallpaper (PlainWallpaper) -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <application android:usesCleartextTraffic="true">
         <receiver android:name=".CheckNow" android:exported="true" />
+        <receiver android:name=".PlainWallpaper" android:exported="true" />
     </application>
 </manifest>
