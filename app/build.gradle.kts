@@ -13,6 +13,7 @@ android {
         minSdk = 29
         targetSdk = 36 // Play requires 36 for new apps from 31 Aug 2026
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        buildConfigField("String", "WEEK_URL", "\"https://raw.githubusercontent.com/Gandalondon/intel/main/weeks/current.json\"")
         versionName = "1.0.1" // set by hand: 1.0 at launch, 1.0.1 for fixes, 1.1 for features; the build is the run number
     }
 
@@ -31,6 +32,8 @@ android {
     }
 
     buildTypes {
+        // listing-art branch only: the debug build reads test weeks from the capture workflow's local server
+        debug { buildConfigField("String", "WEEK_URL", "\"http://10.0.2.2:8000/week.json\"") }
         release {
             // Shrink (28 Nov): strips unused library code, about 6.5 MB down to 1 to 2 MB. No visual change.
             isMinifyEnabled = true
@@ -46,7 +49,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 }
 
 dependencies {

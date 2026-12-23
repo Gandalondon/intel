@@ -24,7 +24,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.TimeUnit
 
-const val WEEK_URL = "https://raw.githubusercontent.com/Gandalondon/intel/main/weeks/current.json"
+val WEEK_URL: String get() = BuildConfig.WEEK_URL
 private const val CHANNEL = "new_intel"
 
 fun fetchWeek(): String? = try {
