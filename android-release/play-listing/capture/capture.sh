@@ -4,7 +4,7 @@
 set -x
 cd "$(dirname "$0")"
 OUT=out; mkdir -p $OUT
-A="adb shell"
+A="timeout 60 adb shell"
 
 serve() { cp "weeks/$1.json" srv/week.json; }
 shot() { sleep 3; adb exec-out screencap -p > "$OUT/$1.png"; }
