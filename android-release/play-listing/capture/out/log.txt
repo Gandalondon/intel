@@ -51,39 +51,7 @@ Broadcast completed: result=0
 Performing Streamed Install
 Success
 + timeout 60 adb shell pm grant ganda.intel android.permission.POST_NOTIFICATIONS
-+ launch
-+ timeout 60 adb shell am force-stop ganda.intel
-+ timeout 60 adb shell am start -n ganda.intel/com.gandalondon.intel.MainActivity
-Starting: Intent { cmp=ganda.intel/com.gandalondon.intel.MainActivity }
-+ sleep 6
-+ shot scout3-obj1
-+ sleep 3
-+ adb exec-out screencap -p
-+ tap_text Continue
-+ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
-+ adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3754 bytes in 0.044s)
-++ python3 - Continue
-+ b='540 2200'
-+ echo 'tap Continue at 540 2200'
-tap Continue at 540 2200
-+ '[' -n '540 2200' ']'
-+ timeout 60 adb shell input tap 540 2200
-+ sleep 2
-+ tap_text Continue
-+ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
-+ adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.6 MB/s (3753 bytes in 0.006s)
-++ python3 - Continue
-+ b='540 2200'
-+ echo 'tap Continue at 540 2200'
-tap Continue at 540 2200
-+ '[' -n '540 2200' ']'
-+ timeout 60 adb shell input tap 540 2200
-+ sleep 2
-+ shot scout3-obj3
-+ sleep 3
-+ adb exec-out screencap -p
++ '[' notify = all ']'
 + serve finale
 + cp weeks/finale.json srv/week.json
 + launch
@@ -91,82 +59,37 @@ tap Continue at 540 2200
 + timeout 60 adb shell am start -n ganda.intel/com.gandalondon.intel.MainActivity
 Starting: Intent { cmp=ganda.intel/com.gandalondon.intel.MainActivity }
 + sleep 6
-+ shot finale-obj1
-+ sleep 3
-+ adb exec-out screencap -p
-+ tap_text Continue
-+ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
-+ adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 4.0 MB/s (3772 bytes in 0.001s)
-++ python3 - Continue
-+ b='540 2200'
-+ echo 'tap Continue at 540 2200'
-tap Continue at 540 2200
-+ '[' -n '540 2200' ']'
-+ timeout 60 adb shell input tap 540 2200
-+ sleep 2
-+ tap_text Continue
-+ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
-+ adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3734 bytes in 0.043s)
-++ python3 - Continue
-+ b='540 2200'
-+ echo 'tap Continue at 540 2200'
-tap Continue at 540 2200
-+ '[' -n '540 2200' ']'
-+ timeout 60 adb shell input tap 540 2200
-+ sleep 2
-+ tap_text Continue
-+ timeout 60 adb shell uiautomator dump /sdcard/ui.xml
-+ adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 2.8 MB/s (3728 bytes in 0.001s)
-++ python3 - Continue
-+ b='540 2200'
-+ echo 'tap Continue at 540 2200'
-tap Continue at 540 2200
-+ '[' -n '540 2200' ']'
-+ timeout 60 adb shell input tap 540 2200
-+ sleep 2
-+ shot finale-boss
-+ sleep 3
-+ adb exec-out screencap -p
 + timeout 60 adb shell input keyevent KEYCODE_HOME
 + sleep 3
 + serve scout5
 + cp weeks/scout5.json srv/week.json
-+ timeout 60 adb shell dumpsys jobscheduler
-+ for id in 0 1 2 3 4 5
-+ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 0
-Could not find job 0 in package ganda.intel / user 0
-+ sleep 4
-+ for id in 0 1 2 3 4 5
-+ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 1
-Could not find job 1 in package ganda.intel / user 0
-+ sleep 4
-+ for id in 0 1 2 3 4 5
-+ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 2
-Could not find job 2 in package ganda.intel / user 0
-+ sleep 4
-+ for id in 0 1 2 3 4 5
-+ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 3
-Could not find job 3 in package ganda.intel / user 0
-+ sleep 4
-+ for id in 0 1 2 3 4 5
-+ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 4
-Could not find job 4 in package ganda.intel / user 0
-+ sleep 4
-+ for id in 0 1 2 3 4 5
-+ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 5
-Could not find job 5 in package ganda.intel / user 0
-+ sleep 4
++ timeout 60 adb shell am broadcast -n ganda.intel/com.gandalondon.intel.CheckNow
+Broadcasting: Intent { flg=0x400000 cmp=ganda.intel/com.gandalondon.intel.CheckNow }
+Broadcast completed: result=0
 + sleep 15
 + timeout 60 adb shell dumpsys notification --noredact
 + grep -A3 ganda.intel
 + head -20
-      AppSettings: ganda.intel (10192) importance=DEFAULT userSet=false
-Restored without uid:
-
-  Notification listeners:
+    NotificationRecord(0x0404ebc1: pkg=ganda.intel user=UserHandle{0} id=1 tag=null importance=3 key=0|ganda.intel|1|null|10192: Notification(channel=new_intel shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xffff6c10 vis=PRIVATE))
+      uid=10192 userId=0
+      opPkg=ganda.intel
+      icon=Icon(typ=RESOURCE pkg=ganda.intel id=0x7f05000a)
+      flags=0x10
+      originalFlags=0x10
+      pri=0
+      key=0|ganda.intel|1|null|10192
+      seen=false
+      groupKey=0|ganda.intel|1|null|10192
+      notification=
+            fullscreenIntent=null
+            contentIntent=PendingIntent{e335f66: PendingIntentRecord{1432f83 ganda.intel startActivity (allowlist: 4675500:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            deleteIntent=null
+            number=0
+            groupAlertBehavior=0
+--
+                android.appInfo=ApplicationInfo (ApplicationInfo{1d4e2a7 ganda.intel})
+                android.showWhen=Boolean (true)
+                android.largeIcon=null
 + timeout 60 adb shell cmd wallpaper set-dim-amount 0.6
 Dimming the wallpaper to: 0.6
 + timeout 60 adb shell locksettings set-pin 1234
@@ -181,6 +104,10 @@ Broadcast completed: result=0
 + shot lock-notification
 + sleep 3
 + adb exec-out screencap -p
++ timeout 60 adb shell cmd connectivity airplane-mode enable
++ sleep 3
++ timeout 60 adb shell svc wifi enable
++ sleep 8
 + timeout 60 adb shell input keyevent KEYCODE_SLEEP
 + sleep 2
 + timeout 60 adb shell input keyevent KEYCODE_WAKEUP
@@ -190,18 +117,18 @@ Broadcast completed: result=0
 + adb exec-out screencap -p
 + cp jobs.txt ui.xml out/
 + ls -la out
-total 2000
-drwxr-xr-x 2 runner runner   4096 Dec 23 12:24 .
-drwxr-xr-x 5 runner runner   4096 Dec 23 12:28 ..
--rw-r--r-- 1 runner runner 137589 Dec 23 12:28 finale-boss.png
--rw-r--r-- 1 runner runner 143050 Dec 23 12:28 finale-obj1.png
--rw-r--r-- 1 runner runner 436733 Dec 23 12:30 jobs.txt
--rw-r--r-- 1 runner runner 523113 Dec 23 12:30 lock-notification-2.png
--rw-r--r-- 1 runner runner 520447 Dec 23 12:29 lock-notification.png
--rw-r--r-- 1 runner runner   6266 Dec 23 12:24 log.txt
--rw-r--r-- 1 runner runner 129410 Dec 23 12:28 scout3-obj1.png
--rw-r--r-- 1 runner runner 123350 Dec 23 12:28 scout3-obj3.png
--rw-r--r-- 1 runner runner   3728 Dec 23 12:30 ui.xml
+total 1924
+drwxr-xr-x 2 runner runner   4096 Dec 23 12:52 .
+drwxr-xr-x 5 runner runner   4096 Dec 23 12:55 ..
+-rw-r--r-- 1 runner runner 137589 Dec 23 12:52 finale-boss.png
+-rw-r--r-- 1 runner runner 143050 Dec 23 12:52 finale-obj1.png
+-rw-r--r-- 1 runner runner 436733 Dec 23 12:52 jobs.txt
+-rw-r--r-- 1 runner runner 489223 Dec 23 12:56 lock-notification-2.png
+-rw-r--r-- 1 runner runner 478313 Dec 23 12:56 lock-notification.png
+-rw-r--r-- 1 runner runner   7604 Dec 23 12:52 log.txt
+-rw-r--r-- 1 runner runner 129410 Dec 23 12:52 scout3-obj1.png
+-rw-r--r-- 1 runner runner 123350 Dec 23 12:52 scout3-obj3.png
+-rw-r--r-- 1 runner runner   3728 Dec 23 12:52 ui.xml
 + adb emu kill
 OK: killing emulator, bye bye
 OK
