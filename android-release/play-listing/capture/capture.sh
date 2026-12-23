@@ -40,7 +40,7 @@ $A settings put global sysui_demo_allowed 1
 $A am broadcast -a com.android.systemui.demo -e command enter
 $A am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
 $A am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false
-$A am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e fully true -e mobile show -e datatype none -e level 4
+$A am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide -e carriernetworkchange hide
 $A am broadcast -a com.android.systemui.demo -e command notifications -e visible false
 $A settings put secure navigation_mode 2 2>/dev/null
 
@@ -69,6 +69,7 @@ $A settings put global user_switcher_enabled 0                                  
 $A locksettings set-pin 1234 || true
 $A input keyevent KEYCODE_SLEEP; sleep 3; $A input keyevent KEYCODE_WAKEUP; sleep 4
 $A am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
+$A am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide
 shot lock-notification
 cp jobs.txt ui.xml $OUT/ 2>/dev/null
 ls -la $OUT
