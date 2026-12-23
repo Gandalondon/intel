@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- listing-art branch only: lets the debug build read the capture workflow's local http server -->
+<!-- listing-art branch only: lets the debug build read the capture workflow's local http server,
+     and lets adb run the background check now (CheckNow) -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:usesCleartextTraffic="true" />
+    <application android:usesCleartextTraffic="true">
+        <receiver android:name=".CheckNow" android:exported="true" />
+    </application>
 </manifest>

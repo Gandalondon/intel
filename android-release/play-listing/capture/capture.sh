@@ -47,6 +47,7 @@ $A settings put secure navigation_mode 2 2>/dev/null
 adb install -r app-debug.apk
 $A pm grant ganda.intel android.permission.POST_NOTIFICATIONS
 
+if [ "${MODE:-all}" = all ]; then
 # 1. A decoded scout (Spearfall scout 3): objective 1, then objective 3
 launch; shot scout3-obj1
 tap_text Continue; tap_text Continue; shot scout3-obj3
@@ -55,12 +56,12 @@ tap_text Continue; tap_text Continue; shot scout3-obj3
 serve finale; launch; shot finale-obj1
 tap_text Continue; tap_text Continue; tap_text Continue; shot finale-boss
 
+fi
 # 3. New intel: a newly decoded week lands while Intel is closed (Spearfall scout 5)
-# (no force-stop: a stopped app can't run its background check)
+serve finale; launch            # Intel has seen the last week (Red Horizon scout 11)
 $A input keyevent KEYCODE_HOME; sleep 3
-serve scout5
-$A dumpsys jobscheduler > jobs.txt
-for id in 0 1 2 3 4 5; do $A cmd jobscheduler run -f ganda.intel $id; sleep 4; done
+serve scout5                   # then Spearfall scout 5 is decoded while Intel is closed
+$A am broadcast -n ganda.intel/com.gandalondon.intel.CheckNow   # Intel's own background check, run now
 sleep 15
 $A dumpsys notification --noredact | grep -A3 "ganda.intel" | head -20
 $A cmd wallpaper set-dim-amount 0.6 || true
@@ -68,6 +69,8 @@ $A locksettings set-pin 1234 || true
 $A input keyevent KEYCODE_SLEEP; sleep 3; $A input keyevent KEYCODE_WAKEUP; sleep 4
 $A am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
 shot lock-notification
+# Same again in flight mode with wifi on, which drops the emulator's carrier name
+$A cmd connectivity airplane-mode enable; sleep 3; $A svc wifi enable; sleep 8
 $A input keyevent KEYCODE_SLEEP; sleep 2; $A input keyevent KEYCODE_WAKEUP; sleep 6; shot lock-notification-2
 cp jobs.txt ui.xml $OUT/ 2>/dev/null
 ls -la $OUT
