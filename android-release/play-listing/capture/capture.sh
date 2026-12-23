@@ -26,6 +26,12 @@ mkdir -p srv; serve scout3
 (cd srv && python3 -m http.server 8000 --bind 0.0.0.0 >/dev/null 2>&1 &)
 
 adb root; sleep 3
+# UK phone: en-GB, 24-hour clock (restart the framework so the locale takes)
+$A setprop persist.sys.locale en-GB
+$A settings put system time_12_24 24
+$A stop; sleep 2; $A start
+adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 3; done; sleep 15
+$A input keyevent KEYCODE_MENU
 $A wm size 1170x2532; $A wm density 480
 $A settings put global auto_time 0
 $A setprop persist.sys.timezone Europe/London
@@ -34,7 +40,7 @@ $A settings put global sysui_demo_allowed 1
 $A am broadcast -a com.android.systemui.demo -e command enter
 $A am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
 $A am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false
-$A am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e mobile show -e datatype none -e level 4
+$A am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e fully true -e mobile show -e datatype none -e level 4
 $A am broadcast -a com.android.systemui.demo -e command notifications -e visible false
 $A settings put secure navigation_mode 2 2>/dev/null
 
@@ -50,14 +56,14 @@ serve finale; launch; shot finale-obj1
 tap_text Continue; tap_text Continue; tap_text Continue; shot finale-boss
 
 # 3. New intel: a newly decoded week lands while Intel is closed (Spearfall scout 5)
-$A am force-stop ganda.intel
+# (no force-stop: a stopped app can't run its background check)
+$A input keyevent KEYCODE_HOME; sleep 3
 serve scout5
-$A dumpsys jobscheduler ganda.intel > jobs.txt
-for id in $(grep -oE 'JOB #u0a[0-9]+/[0-9]+: [0-9a-f]+ ganda.intel' jobs.txt | sed -E 's|.*/([0-9]+):.*|\1|' | sort -u); do
-  $A cmd jobscheduler run -f ganda.intel $id
-done
+$A dumpsys jobscheduler > jobs.txt
+for id in 0 1 2 3 4 5; do $A cmd jobscheduler run -f ganda.intel $id; sleep 4; done
 sleep 15
 $A dumpsys notification --noredact | grep -A3 "ganda.intel" | head -20
+$A cmd wallpaper set-dim-amount 0.6 || true
 $A locksettings set-pin 1234 || true
 $A input keyevent KEYCODE_SLEEP; sleep 3; $A input keyevent KEYCODE_WAKEUP; sleep 4
 $A am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1841
@@ -65,3 +71,4 @@ shot lock-notification
 $A input keyevent KEYCODE_SLEEP; sleep 2; $A input keyevent KEYCODE_WAKEUP; sleep 6; shot lock-notification-2
 cp jobs.txt ui.xml $OUT/ 2>/dev/null
 ls -la $OUT
+adb emu kill || true
