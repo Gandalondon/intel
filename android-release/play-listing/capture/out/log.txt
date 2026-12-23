@@ -11,8 +11,21 @@
 + adb root
 restarting adbd as root
 + sleep 3
-+ timeout 60 adb shell wm size 1170x2532
-+ timeout 60 adb shell wm density 480
++ timeout 60 adb shell setprop persist.sys.locale en-GB
++ timeout 60 adb shell settings put system time_12_24 24
++ timeout 60 adb shell stop
++ sleep 2
++ timeout 60 adb shell start
++ adb wait-for-device
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' 1 = 1 ']'
++ sleep 15
++ timeout 60 adb shell input keyevent KEYCODE_MENU
++ timeout 60 adb shell wm size
+Physical size: 1080x2400
++ timeout 60 adb shell wm density
+Physical density: 420
 + timeout 60 adb shell settings put global auto_time 0
 + timeout 60 adb shell setprop persist.sys.timezone Europe/London
 + timeout 60 adb shell date 122218412026.00
@@ -27,7 +40,7 @@ Broadcast completed: result=0
 + timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false
 Broadcasting: Intent { act=com.android.systemui.demo flg=0x400000 (has extras) }
 Broadcast completed: result=0
-+ timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e mobile show -e datatype none -e level 4
++ timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e fully true -e mobile show -e datatype none -e level 4
 Broadcasting: Intent { act=com.android.systemui.demo flg=0x400000 (has extras) }
 Broadcast completed: result=0
 + timeout 60 adb shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false
@@ -49,24 +62,24 @@ Starting: Intent { cmp=ganda.intel/com.gandalondon.intel.MainActivity }
 + tap_text Continue
 + timeout 60 adb shell uiautomator dump /sdcard/ui.xml
 + adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3754 bytes in 0.046s)
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3754 bytes in 0.044s)
 ++ python3 - Continue
-+ b='585 2304'
-+ echo 'tap Continue at 585 2304'
-tap Continue at 585 2304
-+ '[' -n '585 2304' ']'
-+ timeout 60 adb shell input tap 585 2304
++ b='540 2200'
++ echo 'tap Continue at 540 2200'
+tap Continue at 540 2200
++ '[' -n '540 2200' ']'
++ timeout 60 adb shell input tap 540 2200
 + sleep 2
 + tap_text Continue
 + timeout 60 adb shell uiautomator dump /sdcard/ui.xml
 + adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3753 bytes in 0.043s)
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.6 MB/s (3753 bytes in 0.006s)
 ++ python3 - Continue
-+ b='585 2304'
-+ echo 'tap Continue at 585 2304'
-tap Continue at 585 2304
-+ '[' -n '585 2304' ']'
-+ timeout 60 adb shell input tap 585 2304
++ b='540 2200'
++ echo 'tap Continue at 540 2200'
+tap Continue at 540 2200
++ '[' -n '540 2200' ']'
++ timeout 60 adb shell input tap 540 2200
 + sleep 2
 + shot scout3-obj3
 + sleep 3
@@ -84,46 +97,68 @@ Starting: Intent { cmp=ganda.intel/com.gandalondon.intel.MainActivity }
 + tap_text Continue
 + timeout 60 adb shell uiautomator dump /sdcard/ui.xml
 + adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3772 bytes in 0.042s)
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 4.0 MB/s (3772 bytes in 0.001s)
 ++ python3 - Continue
-+ b='585 2304'
-+ echo 'tap Continue at 585 2304'
-tap Continue at 585 2304
-+ '[' -n '585 2304' ']'
-+ timeout 60 adb shell input tap 585 2304
++ b='540 2200'
++ echo 'tap Continue at 540 2200'
+tap Continue at 540 2200
++ '[' -n '540 2200' ']'
++ timeout 60 adb shell input tap 540 2200
 + sleep 2
 + tap_text Continue
 + timeout 60 adb shell uiautomator dump /sdcard/ui.xml
 + adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 4.0 MB/s (3734 bytes in 0.001s)
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3734 bytes in 0.043s)
 ++ python3 - Continue
-+ b='585 2304'
-+ echo 'tap Continue at 585 2304'
-tap Continue at 585 2304
-+ '[' -n '585 2304' ']'
-+ timeout 60 adb shell input tap 585 2304
++ b='540 2200'
++ echo 'tap Continue at 540 2200'
+tap Continue at 540 2200
++ '[' -n '540 2200' ']'
++ timeout 60 adb shell input tap 540 2200
 + sleep 2
 + tap_text Continue
 + timeout 60 adb shell uiautomator dump /sdcard/ui.xml
 + adb pull /sdcard/ui.xml ui.xml
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (3728 bytes in 0.043s)
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 2.8 MB/s (3728 bytes in 0.001s)
 ++ python3 - Continue
-+ b='585 2304'
-+ echo 'tap Continue at 585 2304'
-tap Continue at 585 2304
-+ '[' -n '585 2304' ']'
-+ timeout 60 adb shell input tap 585 2304
++ b='540 2200'
++ echo 'tap Continue at 540 2200'
+tap Continue at 540 2200
++ '[' -n '540 2200' ']'
++ timeout 60 adb shell input tap 540 2200
 + sleep 2
 + shot finale-boss
 + sleep 3
 + adb exec-out screencap -p
-+ timeout 60 adb shell am force-stop ganda.intel
++ timeout 60 adb shell input keyevent KEYCODE_HOME
++ sleep 3
 + serve scout5
 + cp weeks/scout5.json srv/week.json
-+ timeout 60 adb shell dumpsys jobscheduler ganda.intel
-++ grep -oE 'JOB #u0a[0-9]+/[0-9]+: [0-9a-f]+ ganda.intel' jobs.txt
-++ sed -E 's|.*/([0-9]+):.*|\1|'
-++ sort -u
++ timeout 60 adb shell dumpsys jobscheduler
++ for id in 0 1 2 3 4 5
++ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 0
+Could not find job 0 in package ganda.intel / user 0
++ sleep 4
++ for id in 0 1 2 3 4 5
++ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 1
+Could not find job 1 in package ganda.intel / user 0
++ sleep 4
++ for id in 0 1 2 3 4 5
++ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 2
+Could not find job 2 in package ganda.intel / user 0
++ sleep 4
++ for id in 0 1 2 3 4 5
++ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 3
+Could not find job 3 in package ganda.intel / user 0
++ sleep 4
++ for id in 0 1 2 3 4 5
++ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 4
+Could not find job 4 in package ganda.intel / user 0
++ sleep 4
++ for id in 0 1 2 3 4 5
++ timeout 60 adb shell cmd jobscheduler run -f ganda.intel 5
+Could not find job 5 in package ganda.intel / user 0
++ sleep 4
 + sleep 15
 + timeout 60 adb shell dumpsys notification --noredact
 + grep -A3 ganda.intel
@@ -132,6 +167,8 @@ tap Continue at 585 2304
 Restored without uid:
 
   Notification listeners:
++ timeout 60 adb shell cmd wallpaper set-dim-amount 0.6
+Dimming the wallpaper to: 0.6
 + timeout 60 adb shell locksettings set-pin 1234
 Pin set to '1234'
 + timeout 60 adb shell input keyevent KEYCODE_SLEEP
@@ -153,14 +190,18 @@ Broadcast completed: result=0
 + adb exec-out screencap -p
 + cp jobs.txt ui.xml out/
 + ls -la out
-total 3648
-drwxr-xr-x 2 runner runner    4096 Dec 23 12:00 .
-drwxr-xr-x 5 runner runner    4096 Dec 23 11:59 ..
--rw-r--r-- 1 runner runner  154448 Dec 23 11:59 finale-boss.png
--rw-r--r-- 1 runner runner  165521 Dec 23 11:59 finale-obj1.png
--rw-r--r-- 1 runner runner   46824 Dec 23 12:00 jobs.txt
--rw-r--r-- 1 runner runner 1526927 Dec 23 12:00 lock-notification-2.png
--rw-r--r-- 1 runner runner 1529242 Dec 23 12:00 lock-notification.png
--rw-r--r-- 1 runner runner  146441 Dec 23 11:59 scout3-obj1.png
--rw-r--r-- 1 runner runner  142288 Dec 23 11:59 scout3-obj3.png
--rw-r--r-- 1 runner runner    3728 Dec 23 12:00 ui.xml
+total 2000
+drwxr-xr-x 2 runner runner   4096 Dec 23 12:24 .
+drwxr-xr-x 5 runner runner   4096 Dec 23 12:28 ..
+-rw-r--r-- 1 runner runner 137589 Dec 23 12:28 finale-boss.png
+-rw-r--r-- 1 runner runner 143050 Dec 23 12:28 finale-obj1.png
+-rw-r--r-- 1 runner runner 436733 Dec 23 12:30 jobs.txt
+-rw-r--r-- 1 runner runner 523113 Dec 23 12:30 lock-notification-2.png
+-rw-r--r-- 1 runner runner 520447 Dec 23 12:29 lock-notification.png
+-rw-r--r-- 1 runner runner   6266 Dec 23 12:24 log.txt
+-rw-r--r-- 1 runner runner 129410 Dec 23 12:28 scout3-obj1.png
+-rw-r--r-- 1 runner runner 123350 Dec 23 12:28 scout3-obj3.png
+-rw-r--r-- 1 runner runner   3728 Dec 23 12:30 ui.xml
++ adb emu kill
+OK: killing emulator, bye bye
+OK
