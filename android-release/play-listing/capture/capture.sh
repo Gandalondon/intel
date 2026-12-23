@@ -32,7 +32,7 @@ $A settings put system time_12_24 24
 $A stop; sleep 2; $A start
 adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 3; done; sleep 15
 $A input keyevent KEYCODE_MENU
-$A wm size 1170x2532; $A wm density 480
+$A wm size; $A wm density   # native 1170 x 2532 at 480 dpi, set before boot
 $A settings put global auto_time 0
 $A setprop persist.sys.timezone Europe/London
 $A date 122218412026.00            # Tuesday 22 Dec 2026, 18:41: when Spearfall scout 5 went out
