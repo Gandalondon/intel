@@ -17,7 +17,7 @@ Canvas: https://claude.ai/artifact/WJNmUYFHCa3hCCvPaDo3LK (board 8 is the list, 
 
 - Every build now also makes Intel.aab (signed with the CI key, which becomes Intel's Play upload key), published on the GitHub release beside Intel.apk.
 - Play art: android-release/play-listing/ (feature graphic and four screenshots), made by source/render.py from source/screens.html and source/shot.html, after Relay's. Titles: This week's scout, decoded. / One objective at a time. / Missed a scout? Catch up. / Know when new intel drops. Feature graphic: Every scout, decoded. No art shows the app's name.
-- **24 Dec 2026: Play title changes to Intel: Division 2 Manhunt (Tony's yes).** The weekly guides people search for are all called Manhunt guides. Repo updated; Play Console still to do (his Mac and Chrome were off). The app is still called Intel, and older notes below keep the old title.
+- **24 Dec 2026: Play title changes to Intel: Division 2 Manhunt (Tony's yes).** The weekly guides people search for are all called Manhunt guides. Saved as a DRAFT in Play Console on 24 Dec, not sent for review. The app is still called Intel, and older notes below keep the old title.
 - Name: stays Intel (28 Nov, Tony checked Play: lots of Intel apps already). Play title: Intel: Division 2 Scout Guide (29 of 30 characters), matching Relay's live title, Relay: Arc Raiders Voice Guide, which passed review with the game's name in it. App id: ganda.intel (confirmed 28 Nov, in build.gradle.kts). Needs one uninstall and reinstall on Tony's phone.
 - First upload needs Play Console in a signed-in browser (Tony's Mac Chrome). Optional after that: a Play service account in GitHub so builds go to internal testing automatically.
 
