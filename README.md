@@ -6,7 +6,7 @@ Unofficial and fan-made. Not affiliated with, endorsed by or sponsored by Ubisof
 
 ## Get it
 
-[Intel: Division 2 Scout Guide on Google Play](https://play.google.com/store/apps/details?id=ganda.intel) (free, no ads, no account, nothing collected). Live since 29 Nov 2026.
+[Intel: Division 2 Manhunt on Google Play](https://play.google.com/store/apps/details?id=ganda.intel) (free, no ads, no account, nothing collected). Live since 29 Nov 2026.
 
 ### Test builds (Obtainium)
 
